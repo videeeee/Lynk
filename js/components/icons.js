@@ -47,5 +47,93 @@ export const icons = {
     checkCircle: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>`,
     alertTriangle: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><line x1="12" x2="12" y1="9" y2="13"/><line x1="12" x2="12.01" y1="17" y2="17"/></svg>`,
     infoCircle: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="16" y2="12"/><line x1="12" x2="12.01" y1="8" y2="8"/></svg>`,
-    arrowLeft: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" x2="5" y1="12" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>`
+    arrowLeft: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" x2="5" y1="12" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>`,
+
+    // 3D Iridescent Liquid Glass Artifacts (Inspired by studio 3D icon sets)
+    prismaticFolder: `<svg width="90" height="90" viewBox="0 0 90 90" fill="none" xmlns="http://www.w3.org/2000/svg" class="prismatic-svg">
+        <defs>
+            <linearGradient id="pGradCyan" x1="0" y1="0" x2="90" y2="90" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#00f0ff" stop-opacity="0.85"/>
+                <stop offset="50%" stop-color="#7000ff" stop-opacity="0.65"/>
+                <stop offset="100%" stop-color="#ff007f" stop-opacity="0.9"/>
+            </linearGradient>
+            <linearGradient id="pGradWarm" x1="10" y1="10" x2="80" y2="80" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#ff9900" stop-opacity="0.75"/>
+                <stop offset="50%" stop-color="#ff007f" stop-opacity="0.85"/>
+                <stop offset="100%" stop-color="#00f0ff" stop-opacity="0.9"/>
+            </linearGradient>
+            <linearGradient id="pRim" x1="0" y1="0" x2="0" y2="90" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#ffffff" stop-opacity="0.9"/>
+                <stop offset="40%" stop-color="#ffffff" stop-opacity="0.2"/>
+                <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+            </linearGradient>
+            <filter id="pGlow" x="-20%" y="-20%" width="140%" height="140%">
+                <feGaussianBlur stdDeviation="4" result="b"/>
+                <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+            </filter>
+        </defs>
+        <!-- Back Plate -->
+        <path d="M14 26C14 21.58 17.58 18 22 18H36L44 26H70C74.42 26 78 29.58 78 34V66C78 70.42 74.42 74 70 74H22C17.58 74 14 70.42 14 66V26Z" fill="url(#pGradCyan)" fill-opacity="0.3" stroke="url(#pRim)" stroke-width="2"/>
+        <!-- Inner Slanted Sheets -->
+        <path d="M22 36L42 28L68 36V62L22 62V36Z" fill="url(#pGradWarm)" fill-opacity="0.55" stroke="rgba(255,255,255,0.6)" stroke-width="1.5"/>
+        <path d="M26 40L44 32L64 40V62L26 62V40Z" fill="url(#pGradCyan)" fill-opacity="0.75" stroke="rgba(255,255,255,0.8)" stroke-width="1.5"/>
+        <!-- Front Beveled Glass Lip -->
+        <path d="M12 42C12 37.58 15.58 34 20 34H72C76.42 34 80 37.58 80 42L76 68C76 72.42 72.42 76 68 76H24C19.58 76 16 72.42 16 68L12 42Z" fill="url(#pGradCyan)" fill-opacity="0.45" stroke="#ffffff" stroke-width="2.5" filter="url(#pGlow)"/>
+    </svg>`,
+
+    prismaticHouse: `<svg width="90" height="90" viewBox="0 0 90 90" fill="none" xmlns="http://www.w3.org/2000/svg" class="prismatic-svg">
+        <defs>
+            <linearGradient id="pHouseRoof" x1="10" y1="10" x2="80" y2="50" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#00f0ff" stop-opacity="0.9"/>
+                <stop offset="50%" stop-color="#7000ff" stop-opacity="0.7"/>
+                <stop offset="100%" stop-color="#ff007f" stop-opacity="0.95"/>
+            </linearGradient>
+            <linearGradient id="pHouseBase" x1="20" y1="40" x2="70" y2="80" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#002447" stop-opacity="0.6"/>
+                <stop offset="50%" stop-color="#00f0ff" stop-opacity="0.4"/>
+                <stop offset="100%" stop-color="#ff007f" stop-opacity="0.7"/>
+            </linearGradient>
+        </defs>
+        <!-- Isometric Chimney -->
+        <path d="M60 22L68 18V36L60 38V22Z" fill="#ff007f" fill-opacity="0.6" stroke="#ffffff" stroke-width="1.5"/>
+        <!-- 3D Prismatic Roof -->
+        <path d="M45 12L76 34L45 52L14 34L45 12Z" fill="url(#pHouseRoof)" fill-opacity="0.5" stroke="#ffffff" stroke-width="2.5"/>
+        <!-- Left Glass Facet -->
+        <path d="M14 34L45 52V80L14 62V34Z" fill="url(#pHouseBase)" fill-opacity="0.65" stroke="#00f0ff" stroke-width="2"/>
+        <!-- Right Glass Facet -->
+        <path d="M45 52L76 34V62L45 80V52Z" fill="url(#pHouseRoof)" fill-opacity="0.75" stroke="#ff007f" stroke-width="2"/>
+        <!-- Front Luminous Door Portal -->
+        <path d="M40 60L50 54V76L40 80V60Z" fill="#00f0ff" fill-opacity="0.9" stroke="#ffffff" stroke-width="1.5"/>
+    </svg>`,
+
+    prismaticGears: `<svg width="90" height="90" viewBox="0 0 90 90" fill="none" xmlns="http://www.w3.org/2000/svg" class="prismatic-svg">
+        <defs>
+            <linearGradient id="pGear" x1="0" y1="0" x2="90" y2="90" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#ff007f"/>
+                <stop offset="45%" stop-color="#ff9900"/>
+                <stop offset="100%" stop-color="#00f0ff"/>
+            </linearGradient>
+        </defs>
+        <!-- Big Primary Gear -->
+        <path d="M45 20C47 20 48 22 49 24L53 23C55 22 57 23 58 25L61 28C63 29 63 32 62 33L65 37C66 38 68 39 68 41V47C68 49 66 50 65 51L62 55C63 56 63 59 61 60L58 63C57 65 55 66 53 65L49 64C48 66 47 68 45 68H41C39 68 38 66 37 64L33 65C31 66 29 65 28 63L25 60C23 59 23 56 24 55L21 51C20 50 18 49 18 47V41C18 39 20 38 21 37L24 33C23 32 23 29 25 28L28 25C29 23 31 22 33 23L37 24C38 22 39 20 41 20H45Z" fill="url(#pGear)" fill-opacity="0.5" stroke="#ffffff" stroke-width="2.5"/>
+        <circle cx="43" cy="44" r="10" fill="#060911" stroke="#00f0ff" stroke-width="2"/>
+        <!-- Satellite Gear 2 -->
+        <circle cx="66" cy="64" r="14" fill="url(#pGear)" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"/>
+        <circle cx="66" cy="64" r="4" fill="#ffffff"/>
+    </svg>`,
+
+    prismaticCloud: `<svg width="90" height="90" viewBox="0 0 90 90" fill="none" xmlns="http://www.w3.org/2000/svg" class="prismatic-svg">
+        <defs>
+            <linearGradient id="pCloud" x1="10" y1="20" x2="80" y2="70" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#00f0ff" stop-opacity="0.9"/>
+                <stop offset="50%" stop-color="#7000ff" stop-opacity="0.75"/>
+                <stop offset="100%" stop-color="#00ffa3" stop-opacity="0.9"/>
+            </linearGradient>
+        </defs>
+        <!-- 3D Volumetric Prismatic Cloud Bulb -->
+        <path d="M68 56C73.52 56 78 51.52 78 46C78 40.78 74 36.5 68.86 36.06C67.6 26.96 59.88 20 50.5 20C42.84 20 36.26 24.6 33.4 31.24C31.7 30.44 29.8 30 27.8 30C20.74 30 15 35.74 15 42.8C15 43.8 15.12 44.78 15.34 45.72C12.22 47.78 10 51.18 10 55.2C10 61.16 14.84 66 20.8 66H66C72.62 66 78 60.62 78 54" fill="url(#pCloud)" fill-opacity="0.5" stroke="#ffffff" stroke-width="2.5"/>
+        <!-- Glowing Floating Checkmark Core -->
+        <path d="M36 50L44 58L62 40" stroke="#00ffa3" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" filter="drop-shadow(0 0 8px #00ffa3)"/>
+        <path d="M36 50L44 58L62 40" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>`
 };

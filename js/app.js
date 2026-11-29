@@ -18,6 +18,8 @@ import { initTheme } from './components/theme.js';
 import { initLiquidGlassEffects } from './components/glassTilt.js';
 import { initSoundSystem, sound } from './components/sound.js';
 import { initCaustics } from './components/caustics.js';
+import { initLiquidFluidCanvas } from './components/liquidFluid.js';
+import { initScrollExperience } from './components/scrollExperience.js';
 import { icons } from './components/icons.js';
 import { showToast } from './components/toast.js';
 
@@ -350,6 +352,8 @@ document.addEventListener('DOMContentLoaded', () => {
     initLiquidGlassEffects();
     initSoundSystem();
     initCaustics();
+    initLiquidFluidCanvas();
+    initScrollExperience();
     initSoundToggle();
     initPersonaSwitcher();
 

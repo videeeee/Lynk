@@ -10,6 +10,7 @@ import { icons } from '../components/icons.js';
 import { sound } from '../components/sound.js';
 import { switchView } from '../app.js';
 import { triggerTaskCelebration } from '../components/confetti.js';
+import { showToast } from '../components/toast.js';
 
 const PERSONA_PREVIEWS = {
     designer: {
@@ -120,7 +121,71 @@ export function initHomeView() {
         });
     }
 
+    // 4. In-Situ Studio Setup Configurator
+    initLandingConfigurator();
+
     updateHeroPreviewCard();
+}
+
+let selectedLandingPersona = 'designer';
+
+function initLandingConfigurator() {
+    const personaBtns = document.querySelectorAll('.config-persona-btn');
+    personaBtns.forEach(btn => {
+        btn.addEventListener('click', (e) => {
+            const persona = e.currentTarget.dataset.cfgPersona;
+            if (persona) {
+                selectedLandingPersona = persona;
+                sound.playTap();
+                personaBtns.forEach(b => b.classList.toggle('active', b === e.currentTarget));
+            }
+        });
+    });
+
+    const goalPills = document.querySelectorAll('.cfg-goal-pill');
+    goalPills.forEach(pill => {
+        pill.addEventListener('click', (e) => {
+            sound.playTap();
+            e.currentTarget.classList.toggle('active');
+        });
+    });
+
+    const launchBtn = document.getElementById('landing-setup-launch-btn');
+    if (launchBtn) {
+        launchBtn.addEventListener('click', (e) => {
+            const nameInput = document.getElementById('landing-setup-business-name');
+            const studioName = (nameInput?.value || '').trim() || 'My Studio';
+
+            // Gather active goals
+            const activeGoals = Array.from(document.querySelectorAll('.cfg-goal-pill.active'))
+                .map(pill => pill.dataset.cfgGoal)
+                .filter(Boolean);
+
+            // Set state user
+            store.setUser({
+                name: 'Studio Lead',
+                businessName: studioName,
+                email: 'lead@lynk.studio',
+                businessType: selectedLandingPersona,
+                trackingGoals: activeGoals.length > 0 ? activeGoals : ['deliverables', 'design-rounds']
+            });
+
+            // Set workspace
+            store.setWorkspace(selectedLandingPersona);
+
+            // Celebration
+            const rect = launchBtn.getBoundingClientRect();
+            triggerTaskCelebration(rect.left + rect.width / 2, rect.top + rect.height / 2);
+            sound.playCelebrationChime();
+            if (window.spawnNeonSparkles) {
+                window.spawnNeonSparkles(rect.left + rect.width / 2, rect.top + rect.height / 2, 28);
+            }
+
+            // Switch to Dashboard
+            switchView('dashboard');
+            showToast(`Workspace initialized for ${studioName}!`, 'success', 4500);
+        });
+    }
 }
 
 export function renderHome(state) {

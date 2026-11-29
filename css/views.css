@@ -698,13 +698,162 @@
 }
 
 /* ==========================================
-   9B. HERO LANDING PAGE
+   9B. HERO LANDING PAGE & SCROLL EXPERIENCE
    ========================================== */
+
+/* Global Iridescent Liquid Fluid Simulation Canvas */
+.liquid-fluid-canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    pointer-events: none;
+    z-index: -1;
+    opacity: 0.9;
+}
+
+/* Global Top Scroll Progress Indicator */
+.global-scroll-progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 3px;
+    width: 0%;
+    background: linear-gradient(90deg, var(--neon-cyan), var(--neon-magenta), var(--neon-emerald));
+    z-index: 10005;
+    box-shadow: 0 0 12px rgba(0, 240, 255, 0.85);
+    transition: width 0.08s linear;
+}
+
+/* Floating Vertical Stage Navigation Rail (Desktop) */
+.scroll-stage-indicators {
+    position: fixed;
+    right: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    z-index: 999;
+}
+
+.stage-nav-pill {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(8, 12, 22, 0.72);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: var(--color-muted);
+    padding: 6px 12px;
+    border-radius: var(--radius-pill);
+    cursor: pointer;
+    font-size: 0.74rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.stage-nav-pill:hover {
+    color: var(--color-ink);
+    border-color: rgba(0, 240, 255, 0.4);
+    transform: translateX(-4px);
+}
+
+.stage-nav-pill.active {
+    background: linear-gradient(135deg, rgba(0, 240, 255, 0.25), rgba(112, 0, 255, 0.25));
+    border-color: var(--neon-cyan);
+    color: var(--neon-cyan);
+    box-shadow: 0 0 18px rgba(0, 240, 255, 0.35);
+    transform: translateX(-6px);
+}
+
+.stage-nav-pill .stage-num {
+    opacity: 0.8;
+}
+
+/* Scroll Stage Section Wrappers */
+.scroll-stage-block {
+    position: relative;
+    padding: 30px 0;
+}
+
+/* Stage 1: Hero Section */
 .hero-section {
     text-align: center;
     max-width: 920px;
-    margin: 40px auto 56px auto;
+    margin: 40px auto 40px auto;
     padding: 0 16px;
+    position: relative;
+    z-index: 2;
+}
+
+/* 3D Floating Prismatic Glass Artifacts */
+.prismatic-artifacts-stage {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 1;
+}
+
+.prismatic-artifact {
+    position: absolute;
+    filter: drop-shadow(0 20px 32px rgba(0, 240, 255, 0.3));
+    transition: transform 0.12s ease-out;
+    will-change: transform;
+    pointer-events: auto;
+    cursor: pointer;
+}
+
+.prismatic-artifact:hover {
+    filter: drop-shadow(0 24px 44px rgba(255, 0, 127, 0.55)) brightness(1.2);
+}
+
+.prismatic-artifact.artifact-1 {
+    top: 6%;
+    left: 4%;
+    animation: floatGentle1 7s ease-in-out infinite alternate;
+}
+
+.prismatic-artifact.artifact-2 {
+    top: 10%;
+    right: 5%;
+    animation: floatGentle2 8.5s ease-in-out infinite alternate;
+}
+
+.prismatic-artifact.artifact-3 {
+    bottom: 12%;
+    left: 5%;
+    animation: floatGentle3 9s ease-in-out infinite alternate;
+}
+
+.prismatic-artifact.artifact-4 {
+    bottom: 8%;
+    right: 6%;
+    animation: floatGentle4 7.5s ease-in-out infinite alternate;
+}
+
+@keyframes floatGentle1 {
+    0% { transform: translateY(0px) rotate(0deg); }
+    100% { transform: translateY(-16px) rotate(4deg); }
+}
+
+@keyframes floatGentle2 {
+    0% { transform: translateY(0px) rotate(0deg); }
+    100% { transform: translateY(-20px) rotate(-5deg); }
+}
+
+@keyframes floatGentle3 {
+    0% { transform: translateY(0px) rotate(0deg); }
+    100% { transform: translateY(15px) rotate(3deg); }
+}
+
+@keyframes floatGentle4 {
+    0% { transform: translateY(0px) rotate(0deg); }
+    100% { transform: translateY(-14px) rotate(-4deg); }
 }
 
 .hero-eyebrow-wrapper {
@@ -742,6 +891,26 @@
     filter: drop-shadow(0 0 24px rgba(0, 240, 255, 0.4));
 }
 
+.neon-cyan-text {
+    color: var(--neon-cyan);
+    text-shadow: 0 0 20px rgba(0, 240, 255, 0.5);
+}
+
+.neon-magenta-text {
+    color: var(--neon-magenta);
+    text-shadow: 0 0 20px rgba(255, 0, 127, 0.5);
+}
+
+.neon-emerald-text {
+    color: var(--neon-emerald);
+    text-shadow: 0 0 20px rgba(0, 255, 163, 0.5);
+}
+
+.neon-amber-text {
+    color: var(--neon-amber);
+    text-shadow: 0 0 20px rgba(255, 153, 0, 0.5);
+}
+
 .hero-description {
     font-size: clamp(1.05rem, 1.8vw, 1.25rem);
     color: var(--color-muted);
@@ -773,6 +942,7 @@
     flex-wrap: wrap;
     font-size: 0.82rem;
     color: var(--color-muted);
+    margin-bottom: 32px;
 }
 
 .trust-pill {
@@ -782,11 +952,181 @@
     border: 1px solid var(--item-border);
 }
 
-/* 2. Interactive Liquid Glass Showcase Deck */
-.hero-showcase-container {
+/* Scroll Down Exploration Cue */
+.scroll-down-hint {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    margin-top: 10px;
+}
+
+.scroll-mouse-icon {
+    width: 20px;
+    height: 32px;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    border-radius: 12px;
+    position: relative;
+}
+
+.scroll-mouse-icon::before {
+    content: "";
+    position: absolute;
+    top: 6px;
+    left: 50%;
+    width: 4px;
+    height: 6px;
+    background: var(--neon-cyan);
+    border-radius: 2px;
+    transform: translateX(-50%);
+    animation: scrollDotMove 1.8s ease-in-out infinite;
+}
+
+@keyframes scrollDotMove {
+    0% { transform: translate(-50%, 0); opacity: 1; }
+    80% { transform: translate(-50%, 10px); opacity: 0; }
+    100% { transform: translate(-50%, 0); opacity: 0; }
+}
+
+.scroll-hint-text {
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    color: var(--color-muted);
+    text-transform: uppercase;
+}
+
+/* Stage 2: Kinetic Infinite Marquee Ribbon (Thrillhikers style) */
+.kinetic-marquee-section {
+    position: relative;
+    overflow: hidden;
+    padding: 24px 0;
+    margin: 20px 0 36px 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    background: rgba(6, 9, 17, 0.45);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+}
+
+.marquee-track {
+    display: flex;
+    white-space: nowrap;
+    gap: 40px;
+    animation: marqueeContinuous 24s linear infinite;
+    will-change: transform;
+}
+
+.marquee-item {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    font-size: clamp(1.2rem, 2.6vw, 2.2rem);
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: -0.02em;
+    color: var(--color-ink);
+    flex-shrink: 0;
+}
+
+.marquee-item .marquee-accent {
+    color: var(--neon-cyan);
+    text-shadow: 0 0 18px rgba(0, 240, 255, 0.55);
+}
+
+.marquee-item .marquee-symbol {
+    color: var(--neon-magenta);
+    opacity: 0.85;
+}
+
+@keyframes marqueeContinuous {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+}
+
+/* Telemetry Grid: 4 KPI Cards */
+.telemetry-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    max-width: 1040px;
+    margin: 0 auto 50px auto;
+    padding: 0 16px;
+}
+
+.telemetry-card {
+    padding: 24px 20px;
+    border-radius: 20px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 16px 36px rgba(0, 0, 0, 0.4);
+}
+
+.telemetry-val {
+    font-size: clamp(1.8rem, 3.2vw, 2.6rem);
+    font-weight: 900;
+    letter-spacing: -0.04em;
+    line-height: 1.1;
+    margin-bottom: 6px;
+}
+
+.telemetry-label {
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--color-muted);
+}
+
+/* Common Stage Section Headers */
+.stage-section-header {
+    max-width: 760px;
+    margin: 40px auto 32px auto;
+    padding: 0 16px;
+}
+
+.stage-eyebrow {
+    display: inline-block;
+    font-size: 0.8rem;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    color: var(--neon-cyan);
+    text-transform: uppercase;
+    margin-bottom: 12px;
+}
+
+.stage-section-title {
+    font-size: clamp(2rem, 3.8vw, 3rem);
+    font-weight: 900;
+    letter-spacing: -0.03em;
+    color: var(--color-ink);
+    margin-bottom: 12px;
+    line-height: 1.15;
+}
+
+.stage-section-desc {
+    font-size: 1.05rem;
+    color: var(--color-muted);
+    line-height: 1.6;
+}
+
+.stage-section-desc.max-w-sm {
+    max-width: 440px;
+}
+
+/* Stage 3: 3D Perspective Console Deck */
+.perspective-console-stage {
+    perspective: 1200px;
     max-width: 960px;
-    margin: 0 auto 80px auto;
+    margin: 0 auto 60px auto;
     padding: 0 12px;
+}
+
+.perspective-console-stage .hero-tablet-card {
+    transform: rotateX(var(--scroll-rot-x, 0deg)) translateY(var(--scroll-trans-y, 0px));
+    transition: transform 0.1s ease-out;
 }
 
 .showcase-header-bar {
@@ -959,95 +1299,217 @@
     color: var(--neon-cyan);
 }
 
-/* 3. Bento Box Grid */
-.hero-bento-section {
-    max-width: 1000px;
-    margin: 0 auto 80px auto;
+/* Stage 4: Editorial Capabilities Matrix (01 - 04) */
+.editorial-matrix-section {
+    max-width: 1040px;
+    margin: 20px auto 60px auto;
     padding: 0 16px;
 }
 
-.bento-heading {
-    font-size: 2.2rem;
-    font-weight: 800;
-    margin-bottom: 8px;
-    color: var(--color-ink);
+.editorial-matrix-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 40px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    padding-bottom: 20px;
+    flex-wrap: wrap;
+    gap: 16px;
 }
 
-.bento-subheading {
-    font-size: 1.05rem;
-    color: var(--color-muted);
-    margin-bottom: 36px;
-}
-
-.bento-grid {
+.editorial-matrix-grid {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
-    gap: 20px;
+    gap: 24px;
 }
 
-.bento-card {
-    padding: 32px 28px;
-    border-radius: 24px;
-    transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
-}
-
-.bento-card:hover {
-    transform: translateY(-4px);
-    border-color: rgba(0, 240, 255, 0.45);
-    box-shadow: 0 20px 48px rgba(0, 0, 0, 0.45), 0 0 24px rgba(0, 240, 255, 0.2);
-}
-
-.bento-icon-wrap {
-    margin-bottom: 16px;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-}
-
-.bento-title {
-    font-size: 1.25rem;
-    font-weight: 800;
-    color: var(--color-ink);
-    margin-bottom: 10px;
-}
-
-.bento-desc {
-    font-size: 0.92rem;
-    color: var(--color-muted);
-    line-height: 1.6;
-}
-
-/* 4. Final CTA Banner */
-.hero-final-cta {
-    max-width: 960px;
-    margin: 0 auto 40px auto;
-    padding: 48px 36px;
-    border-radius: 32px;
-    text-align: center;
-}
-
-.final-cta-title {
-    font-size: 2.1rem;
-    font-weight: 800;
-    color: var(--color-ink);
-    margin-bottom: 10px;
-}
-
-.final-cta-subtitle {
-    color: var(--color-muted);
-    font-size: 1.05rem;
-    margin-bottom: 28px;
-    max-width: 580px;
-    margin-left: auto;
-    margin-right: auto;
-    line-height: 1.6;
-}
-
-.final-cta-actions {
+.matrix-card {
+    position: relative;
+    padding: 36px 30px;
+    border-radius: 28px;
+    overflow: hidden;
     display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 320px;
+    transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.matrix-card:hover {
+    transform: translateY(-6px);
+    border-color: rgba(0, 240, 255, 0.45);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5), 0 0 28px rgba(0, 240, 255, 0.2);
+}
+
+.matrix-card-numeral {
+    font-size: 3.4rem;
+    font-weight: 900;
+    line-height: 1;
+    letter-spacing: -0.05em;
+    opacity: 0.22;
+    color: var(--color-ink);
+    margin-bottom: 14px;
+}
+
+.matrix-card-icon-slot {
+    margin-bottom: 18px;
+    display: inline-flex;
+}
+
+.matrix-card-title {
+    font-size: 1.35rem;
+    font-weight: 800;
+    color: var(--color-ink);
+    margin-bottom: 10px;
+    letter-spacing: -0.02em;
+}
+
+.matrix-card-desc {
+    font-size: 0.94rem;
+    color: var(--color-muted);
+    line-height: 1.65;
+}
+
+.matrix-card-footer {
+    margin-top: 24px;
+    padding-top: 14px;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.matrix-tag {
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    color: var(--neon-cyan);
+}
+
+/* Stage 5: In-Situ Studio Setup Configurator */
+.landing-configurator-card {
+    max-width: 900px;
+    margin: 0 auto 50px auto;
+    padding: 44px 36px;
+    border-radius: 32px;
+}
+
+.config-step-group {
+    margin-bottom: 32px;
+}
+
+.config-group-label {
+    display: block;
+    font-size: 0.95rem;
+    font-weight: 800;
+    color: var(--color-ink);
+    margin-bottom: 14px;
+    letter-spacing: -0.01em;
+}
+
+.config-persona-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+}
+
+.config-persona-btn {
+    display: flex;
+    align-items: center;
     gap: 14px;
-    justify-content: center;
+    padding: 16px 18px;
+    border-radius: 18px;
+    background: var(--item-bg);
+    border: 1px solid var(--item-border);
+    cursor: pointer;
+    text-align: left;
+    transition: all var(--transition-fast);
+}
+
+.config-persona-btn:hover {
+    border-color: rgba(0, 240, 255, 0.45);
+    background: rgba(255, 255, 255, 0.08);
+}
+
+.config-persona-btn.active {
+    background: linear-gradient(135deg, rgba(0, 240, 255, 0.15), rgba(112, 0, 255, 0.15));
+    border-color: var(--neon-cyan);
+    box-shadow: 0 0 20px rgba(0, 240, 255, 0.25);
+}
+
+.config-persona-btn .cfg-icon {
+    font-size: 1.5rem;
+}
+
+.config-persona-btn .cfg-text strong {
+    display: block;
+    font-size: 0.95rem;
+    color: var(--color-ink);
+}
+
+.config-persona-btn .cfg-text small {
+    display: block;
+    font-size: 0.78rem;
+    color: var(--color-muted);
+    margin-top: 2px;
+}
+
+.config-goals-cluster {
+    display: flex;
     flex-wrap: wrap;
+    gap: 10px;
+}
+
+.cfg-goal-pill {
+    padding: 10px 18px;
+    border-radius: var(--radius-pill);
+    background: var(--item-bg);
+    border: 1px solid var(--item-border);
+    color: var(--color-muted);
+    font-weight: 700;
+    font-size: 0.86rem;
+    cursor: pointer;
+    transition: all var(--transition-fast);
+}
+
+.cfg-goal-pill:hover {
+    color: var(--color-ink);
+    border-color: rgba(0, 240, 255, 0.4);
+}
+
+.cfg-goal-pill.active {
+    background: var(--nav-active-bg);
+    color: var(--color-ink);
+    border-color: var(--neon-cyan);
+    box-shadow: 0 0 14px rgba(0, 240, 255, 0.25);
+}
+
+.config-input-wrap {
+    max-width: 540px;
+}
+
+.config-text-input {
+    width: 100%;
+    padding: 14px 18px;
+    border-radius: 14px;
+    background: var(--item-bg);
+    border: 1px solid var(--item-border);
+    color: var(--color-ink);
+    font-size: 1rem;
+    outline: none;
+    transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.config-text-input:focus {
+    border-color: var(--neon-cyan);
+    box-shadow: 0 0 16px rgba(0, 240, 255, 0.35);
+}
+
+.config-action-cluster {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+    margin-top: 36px;
+    padding-top: 24px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
 }
 
 /* ==========================================================================
@@ -1360,6 +1822,27 @@
         grid-template-columns: 1fr;
     }
 
+    .editorial-matrix-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .telemetry-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .scroll-stage-indicators {
+        display: none;
+    }
+
+    .prismatic-artifact {
+        opacity: 0.55;
+        transform: scale(0.65) !important;
+    }
+
+    .landing-configurator-card {
+        padding: 24px 18px;
+    }
+
     .hero-tablet-card {
         padding: 24px 18px;
     }
@@ -1458,6 +1941,19 @@
 
     .btn, .nav-item, .pill-filter {
         min-height: 44px; /* Touch target >= 44px */
+    }
+
+    .config-persona-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .config-action-cluster {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .config-action-cluster .btn {
+        width: 100%;
     }
 
     .footer-inner {
