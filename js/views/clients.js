@@ -5,6 +5,7 @@
 
 import { store } from '../state.js';
 import { icons } from '../components/icons.js';
+import { showToast } from '../components/toast.js';
 
 let activeFilter = 'all';
 let searchQuery = '';
@@ -77,10 +78,27 @@ export function renderClients(state) {
     if (emptyState) emptyState.hidden = true;
 
     tableBody.innerHTML = filtered.map(client => {
-        // Extra custom fields badges
+        // Extra custom fields badges with clickable contacts
         const extrasHtml = Object.entries(client.extra || {})
             .filter(([_, val]) => val && String(val).trim() !== '')
-            .map(([key, val]) => `<span class="extra-tag"><strong>${escapeHtml(key)}:</strong> ${escapeHtml(String(val))}</span>`)
+            .map(([key, val]) => {
+                const valStr = String(val).trim();
+                const isEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/i.test(valStr) || /email|mail/i.test(key);
+                const isPhone = /^[\+]?[(]?[0-9]{3}[)]?[-\s\.]?[0-9]{3}[-\s\.]?[0-9]{4,6}$/.test(valStr) || /phone|tel|mobile/i.test(key);
+                const isUrl = /^https?:\/\//i.test(valStr) || /^(www\.|[a-z0-9\-]+\.(com|org|io|dev|app|net|co))/i.test(valStr) || /url|link|figma|repo/i.test(key);
+
+                if (isEmail) {
+                    return `<a href="mailto:${escapeHtml(valStr)}" class="extra-tag extra-tag-link" title="Email ${escapeHtml(valStr)}">${icons.mail} ${escapeHtml(valStr)}</a>`;
+                } else if (isPhone) {
+                    const cleanTel = valStr.replace(/[^\d+]/g, '');
+                    return `<a href="tel:${escapeHtml(cleanTel)}" class="extra-tag extra-tag-link" title="Call ${escapeHtml(valStr)}">${icons.phone} ${escapeHtml(valStr)}</a>`;
+                } else if (isUrl) {
+                    const cleanHref = /^https?:\/\//i.test(valStr) ? valStr : `https://${valStr}`;
+                    return `<a href="${escapeHtml(cleanHref)}" target="_blank" rel="noopener noreferrer" class="extra-tag extra-tag-link" title="Open ${escapeHtml(key)}">${escapeHtml(key)} ${icons.externalLink}</a>`;
+                }
+
+                return `<span class="extra-tag"><strong>${escapeHtml(key)}:</strong> ${escapeHtml(valStr)}</span>`;
+            })
             .join(' ');
 
         return `
@@ -126,12 +144,19 @@ function handleTableAction(e) {
         window.dispatchEvent(new CustomEvent('view-client-details', { detail: { clientId } }));
     } else if (action === 'cycle-status') {
         store.cycleClientStatus(clientId);
+        const updated = store.getState().clients.find(c => c.id === clientId);
+        if (updated) {
+            showToast(`Status updated to "${updated.status}"`, 'info', 2000);
+        }
     } else if (action === 'delete-client') {
-        if (confirm('Are you sure you want to delete this client?')) {
+        const client = store.getState().clients.find(c => c.id === clientId);
+        const name = client ? client.name : 'Client';
+        if (confirm(`Are you sure you want to delete ${name}?`)) {
             store.deleteClient(clientId);
+            showToast(`"${name}" removed from workspace`, 'info');
         }
     } else if (action === 'edit-client') {
-        // Triggers the edit client modal (handled in Milestone D)
+        // Triggers the edit client modal
         window.dispatchEvent(new CustomEvent('edit-client', { detail: { clientId } }));
     }
 }

@@ -5,21 +5,26 @@
 
 import { store } from '../state.js';
 import { icons } from '../components/icons.js';
+import { showToast } from '../components/toast.js';
 
 export function initDocumentsView() {
     const modal = document.getElementById('doc-modal');
     const openBtn = document.getElementById('open-new-doc-btn');
+    const emptyAddBtn = document.getElementById('empty-add-doc-btn');
     const closeBtn = document.getElementById('doc-modal-close');
     const cancelBtn = document.getElementById('doc-form-cancel');
     const docForm = document.getElementById('doc-form');
 
-    if (openBtn && modal) {
-        openBtn.addEventListener('click', () => {
-            populateDocClientsDropdown();
-            docForm.reset();
-            modal.showModal();
-        });
-    }
+    const openModal = () => {
+        populateDocClientsDropdown();
+        docForm.reset();
+        const err = document.getElementById('error-doc-name');
+        if (err) err.textContent = '';
+        modal.showModal();
+    };
+
+    if (openBtn && modal) openBtn.addEventListener('click', openModal);
+    if (emptyAddBtn && modal) emptyAddBtn.addEventListener('click', openModal);
 
     if (closeBtn && modal) closeBtn.addEventListener('click', () => modal.close());
     if (cancelBtn && modal) cancelBtn.addEventListener('click', () => modal.close());
@@ -30,17 +35,36 @@ export function initDocumentsView() {
             const formData = new FormData(docForm);
             const name = (formData.get('name') || '').trim();
             const clientId = formData.get('clientId') || '';
-            const url = (formData.get('url') || '').trim();
+            let rawUrl = (formData.get('url') || '').trim();
+
+            const nameInput = document.getElementById('doc-name');
+            const err = document.getElementById('error-doc-name');
 
             if (!name) {
-                const err = document.getElementById('error-doc-name');
                 if (err) err.textContent = 'Please enter a document name.';
+                if (nameInput) {
+                    nameInput.classList.add('input-error');
+                    nameInput.focus();
+                }
+                modal.classList.add('modal-shake');
+                setTimeout(() => modal.classList.remove('modal-shake'), 450);
+                showToast('Please provide a document title.', 'error');
                 return;
+            }
+
+            if (err) err.textContent = '';
+            if (nameInput) nameInput.classList.remove('input-error');
+
+            // Normalize URL to prevent broken links
+            let url = rawUrl;
+            if (url && !/^https?:\/\//i.test(url)) {
+                url = `https://${url}`;
             }
 
             store.addDocument({ name, clientId, url });
             modal.close();
             docForm.reset();
+            showToast(`Document "${name}" attached to workspace.`, 'success');
         });
     }
 }
@@ -90,7 +114,9 @@ export function renderDocuments(state) {
     container.querySelectorAll('[data-action="delete-doc"]').forEach(btn => {
         btn.addEventListener('click', (e) => {
             const docId = e.currentTarget.dataset.id;
+            const doc = store.getState().documents.find(d => d.id === docId);
             store.deleteDocument(docId);
+            showToast(`Document "${doc ? doc.name : ''}" removed.`, 'info');
         });
     });
 }

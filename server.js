@@ -22,14 +22,24 @@ const MIME_TYPES = {
 const server = http.createServer((req, res) => {
     let reqPath = decodeURI(req.url.split('?')[0]);
     if (reqPath === '/') reqPath = '/index.html';
+    if (reqPath === '/favicon.ico') reqPath = '/favicon.svg';
 
     const safePath = path.normalize(reqPath).replace(/^(\.\.[\/\\])+/, '');
     const filePath = path.join(__dirname, safePath);
 
     fs.readFile(filePath, (err, data) => {
         if (err) {
-            res.writeHead(404, { 'Content-Type': 'text/plain' });
-            res.end('404 Not Found');
+            // Serve custom 404 HTML
+            const errorPagePath = path.join(__dirname, '404.html');
+            fs.readFile(errorPagePath, (err404, data404) => {
+                if (!err404 && data404) {
+                    res.writeHead(404, { 'Content-Type': 'text/html; charset=utf-8' });
+                    res.end(data404);
+                } else {
+                    res.writeHead(404, { 'Content-Type': 'text/plain' });
+                    res.end('404 Not Found');
+                }
+            });
             return;
         }
 

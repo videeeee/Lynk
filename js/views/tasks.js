@@ -8,22 +8,26 @@ import { store } from '../state.js';
 import { icons } from '../components/icons.js';
 import { triggerTaskCelebration } from '../components/confetti.js';
 import { sound } from '../components/sound.js';
+import { showToast } from '../components/toast.js';
 
 export function initTasksView() {
     const modal = document.getElementById('task-modal');
     const openBtn = document.getElementById('open-new-task-btn');
+    const emptyAddBtn = document.getElementById('empty-add-task-btn');
     const closeBtn = document.getElementById('task-modal-close');
     const cancelBtn = document.getElementById('task-form-cancel');
     const taskForm = document.getElementById('task-form');
 
-    if (openBtn && modal) {
-        openBtn.addEventListener('click', () => {
-            // Populate client dropdown
-            populateClientDropdown();
-            taskForm.reset();
-            modal.showModal();
-        });
-    }
+    const openModal = () => {
+        populateClientDropdown();
+        taskForm.reset();
+        const err = document.getElementById('error-task-title');
+        if (err) err.textContent = '';
+        modal.showModal();
+    };
+
+    if (openBtn && modal) openBtn.addEventListener('click', openModal);
+    if (emptyAddBtn && modal) emptyAddBtn.addEventListener('click', openModal);
 
     if (closeBtn && modal) {
         closeBtn.addEventListener('click', () => modal.close());
@@ -42,15 +46,28 @@ export function initTasksView() {
             const status = formData.get('status') || 'todo';
             const due = formData.get('due') || '';
 
+            const titleInput = document.getElementById('task-title');
+            const err = document.getElementById('error-task-title');
+
             if (!title) {
-                const err = document.getElementById('error-task-title');
                 if (err) err.textContent = 'Please enter a task title.';
+                if (titleInput) {
+                    titleInput.classList.add('input-error');
+                    titleInput.focus();
+                }
+                modal.classList.add('modal-shake');
+                setTimeout(() => modal.classList.remove('modal-shake'), 450);
+                showToast('Please specify a task title.', 'error');
                 return;
             }
+
+            if (err) err.textContent = '';
+            if (titleInput) titleInput.classList.remove('input-error');
 
             store.addTask({ title, clientId, status, due });
             modal.close();
             taskForm.reset();
+            showToast(`Task "${title}" created.`, 'success');
         });
     }
 }
@@ -130,14 +147,17 @@ export function renderTasks(state) {
                     if (taskItem) {
                         taskItem.classList.add('task-celebrate');
                     }
+                    showToast(`Milestone completed: "${task.title}"`, 'success');
                 } else {
                     sound.playTap();
                 }
 
                 store.cycleTaskStatus(taskId);
             } else if (action === 'delete-task') {
+                const task = store.getState().tasks.find(t => t.id === taskId);
                 sound.playTap();
                 store.deleteTask(taskId);
+                showToast(`Task "${task ? task.title : ''}" deleted.`, 'info');
             }
         });
     });

@@ -17,34 +17,112 @@ import { initLiquidGlassEffects } from './components/glassTilt.js';
 import { initSoundSystem, sound } from './components/sound.js';
 import { initCaustics } from './components/caustics.js';
 
-// Active View State
+// Active View State & Page Titles
 let currentView = 'dashboard';
 
+const VALID_VIEWS = ['dashboard', 'clients', 'tasks', 'documents', 'settings'];
+
+const PAGE_TITLES = {
+    dashboard: 'Overview — Lynk | Connected Client Experiences',
+    clients: 'Clients — Lynk | Connected Client Experiences',
+    tasks: 'Deliverables & Tasks — Lynk | Connected Client Experiences',
+    documents: 'Documents & Assets — Lynk | Connected Client Experiences',
+    settings: 'Workspace Settings — Lynk | Connected Client Experiences',
+    '404': '404 Page Not Found — Lynk'
+};
+
 function initRouter() {
+    // Navigation items (both desktop sidebar and mobile drawer)
     const navItems = document.querySelectorAll('.nav-item');
 
     navItems.forEach(btn => {
         btn.addEventListener('click', (e) => {
             const targetView = e.currentTarget.dataset.view;
             if (targetView) {
+                sound.playTap();
                 switchView(targetView);
+                closeMobileDrawer();
             }
         });
     });
 
-    // Handle initial hash in URL if present (e.g. #clients)
-    const initialHash = window.location.hash.replace('#', '');
-    if (initialHash && ['dashboard', 'clients', 'tasks', 'documents', 'settings'].includes(initialHash)) {
-        switchView(initialHash);
+    // Footer quick view buttons
+    document.querySelectorAll('[data-footer-view]').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+            const targetView = e.currentTarget.dataset.footerView;
+            if (targetView) {
+                sound.playTap();
+                switchView(targetView);
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        });
+    });
+
+    // 404 Action buttons
+    const btn404Home = document.getElementById('btn-404-home');
+    if (btn404Home) {
+        btn404Home.addEventListener('click', () => {
+            sound.playTap();
+            switchView('dashboard');
+        });
+    }
+
+    const btn404Clients = document.getElementById('btn-404-clients');
+    if (btn404Clients) {
+        btn404Clients.addEventListener('click', () => {
+            sound.playTap();
+            switchView('clients');
+        });
+    }
+
+    // Logo click triggers (Sidebar, Mobile drawer, Footer)
+    const logoBtns = [
+        document.getElementById('sidebar-logo-btn'),
+        document.getElementById('mobile-logo-btn'),
+        document.getElementById('footer-logo-btn')
+    ].filter(Boolean);
+
+    logoBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+            sound.playTap();
+            switchView('dashboard');
+            closeMobileDrawer();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+    });
+
+    // Listen to browser hash changes (back/forward navigation)
+    window.addEventListener('hashchange', () => {
+        const hash = window.location.hash.replace('#', '').trim();
+        if (hash) {
+            handleRoute(hash);
+        }
+    });
+
+    // Handle initial hash in URL if present
+    const initialHash = window.location.hash.replace('#', '').trim();
+    if (initialHash) {
+        handleRoute(initialHash);
+    } else {
+        switchView('dashboard');
+    }
+}
+
+function handleRoute(hash) {
+    if (VALID_VIEWS.includes(hash)) {
+        switchView(hash);
+    } else {
+        switchView('404');
     }
 }
 
 export function switchView(viewName) {
-    currentView = viewName;
+    const target = VALID_VIEWS.includes(viewName) ? viewName : '404';
+    currentView = target;
 
     // 1. Update Navigation Pill active state
     document.querySelectorAll('.nav-item').forEach(btn => {
-        const isActive = btn.dataset.view === viewName;
+        const isActive = btn.dataset.view === target;
         btn.classList.toggle('active', isActive);
         if (isActive) {
             btn.setAttribute('aria-current', 'page');
@@ -55,7 +133,7 @@ export function switchView(viewName) {
 
     // 2. Hide all view sections and show the target view
     document.querySelectorAll('.view').forEach(section => {
-        if (section.id === `view-${viewName}`) {
+        if (section.id === `view-${target}`) {
             section.hidden = false;
             section.classList.add('active-view');
         } else {
@@ -64,8 +142,63 @@ export function switchView(viewName) {
         }
     });
 
-    // 3. Update URL hash cleanly without reload
-    window.history.replaceState(null, '', `#${viewName}`);
+    // 3. Update dynamic page title
+    document.title = PAGE_TITLES[target] || PAGE_TITLES.dashboard;
+
+    // 4. Update URL hash cleanly without reload
+    window.history.replaceState(null, '', `#${target}`);
+}
+
+/**
+ * Mobile Navigation Drawer Controls
+ */
+function initMobileMenu() {
+    const menuBtn = document.getElementById('mobile-menu-btn');
+    const drawer = document.getElementById('mobile-nav-drawer');
+    const backdrop = document.getElementById('mobile-nav-backdrop');
+    const closeBtn = document.getElementById('mobile-drawer-close');
+
+    if (!menuBtn || !drawer) return;
+
+    const openDrawer = () => {
+        drawer.classList.add('is-open');
+        backdrop?.classList.add('is-open');
+        drawer.setAttribute('aria-hidden', 'false');
+        menuBtn.setAttribute('aria-expanded', 'true');
+        sound.playTap();
+    };
+
+    menuBtn.addEventListener('click', openDrawer);
+    if (closeBtn) closeBtn.addEventListener('click', closeMobileDrawer);
+    if (backdrop) backdrop.addEventListener('click', closeMobileDrawer);
+
+    window.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && drawer.classList.contains('is-open')) {
+            closeMobileDrawer();
+        }
+    });
+}
+
+function closeMobileDrawer() {
+    const drawer = document.getElementById('mobile-nav-drawer');
+    const backdrop = document.getElementById('mobile-nav-backdrop');
+    const menuBtn = document.getElementById('mobile-menu-btn');
+    if (!drawer) return;
+
+    drawer.classList.remove('is-open');
+    backdrop?.classList.remove('is-open');
+    drawer.setAttribute('aria-hidden', 'true');
+    menuBtn?.setAttribute('aria-expanded', 'false');
+}
+
+/**
+ * Set current copyright year dynamically
+ */
+function initCopyrightYear() {
+    const yearEl = document.getElementById('copyright-year');
+    if (yearEl) {
+        yearEl.textContent = new Date().getFullYear();
+    }
 }
 
 /**
@@ -130,6 +263,15 @@ function renderApp(state) {
     renderSettings(state);
     updateDrawerIfOpen(state);
     updatePersonaPills(state.currentWorkspace);
+
+    // Update workspace badges
+    const desktopBadge = document.getElementById('current-workspace-badge');
+    const mobileBadge = document.getElementById('mobile-workspace-badge');
+    const activeWorkspaceObj = state.workspaces[state.currentWorkspace];
+    const label = activeWorkspaceObj ? activeWorkspaceObj.label : state.currentWorkspace;
+    if (desktopBadge) desktopBadge.textContent = label;
+    if (mobileBadge) mobileBadge.textContent = label;
+
     initLiquidGlassEffects();
 }
 
@@ -137,6 +279,8 @@ function renderApp(state) {
 document.addEventListener('DOMContentLoaded', () => {
     // 1. Initialize view listeners & interactive engines
     initRouter();
+    initMobileMenu();
+    initCopyrightYear();
     initClientsView();
     initTasksView();
     initDocumentsView();

@@ -1087,3 +1087,262 @@ textarea::placeholder {
     box-shadow: 0 16px 42px -6px rgba(0, 0, 0, 0.8), 0 0 28px rgba(255, 153, 0, 0.35);
     border-color: rgba(255, 153, 0, 0.45);
 }
+
+/* ==========================================
+   8. LIQUID GLASS TOAST NOTIFICATION SYSTEM
+   ========================================== */
+.toast-container {
+    position: fixed;
+    bottom: 28px;
+    right: 28px;
+    z-index: 10000;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    pointer-events: none;
+    max-width: calc(100vw - 32px);
+}
+
+.toast-item {
+    pointer-events: auto;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 18px;
+    border-radius: var(--radius-pill);
+    min-width: 260px;
+    max-width: 440px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--color-ink);
+    background: var(--glass-bg);
+    backdrop-filter: blur(24px) saturate(200%);
+    -webkit-backdrop-filter: blur(24px) saturate(200%);
+    border: 1px solid var(--glass-border);
+    box-shadow: 0 16px 36px rgba(0, 0, 0, 0.4), var(--glass-specular);
+    animation: toastSlideIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    will-change: transform, opacity;
+}
+
+.toast-item.toast-leaving {
+    animation: toastSlideOut 0.28s cubic-bezier(0.7, 0, 0.84, 0) forwards;
+}
+
+@keyframes toastSlideIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px) scale(0.94);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes toastSlideOut {
+    from {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+    to {
+        opacity: 0;
+        transform: translateY(14px) scale(0.92);
+    }
+}
+
+.toast-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.toast-icon-success {
+    color: var(--neon-emerald);
+    filter: drop-shadow(0 0 8px rgba(0, 255, 163, 0.6));
+}
+
+.toast-icon-error {
+    color: var(--neon-magenta);
+    filter: drop-shadow(0 0 8px rgba(255, 0, 127, 0.6));
+}
+
+.toast-icon-info {
+    color: var(--neon-cyan);
+    filter: drop-shadow(0 0 8px rgba(0, 240, 255, 0.6));
+}
+
+.toast-item.toast-success {
+    border-color: rgba(0, 255, 163, 0.35);
+    box-shadow: 0 16px 36px rgba(0, 0, 0, 0.4), 0 0 20px rgba(0, 255, 163, 0.2);
+}
+
+.toast-item.toast-error {
+    border-color: rgba(255, 0, 127, 0.4);
+    box-shadow: 0 16px 36px rgba(0, 0, 0, 0.4), 0 0 20px rgba(255, 0, 127, 0.25);
+}
+
+.toast-item.toast-info {
+    border-color: rgba(0, 240, 255, 0.35);
+    box-shadow: 0 16px 36px rgba(0, 0, 0, 0.4), 0 0 20px rgba(0, 240, 255, 0.2);
+}
+
+.toast-message {
+    flex: 1;
+    line-height: 1.4;
+    word-break: break-word;
+}
+
+.toast-close-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    border: none;
+    background: transparent;
+    color: var(--color-muted);
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: background-color var(--transition-fast), color var(--transition-fast);
+}
+
+.toast-close-btn:hover {
+    background: rgba(255, 255, 255, 0.15);
+    color: var(--color-ink);
+}
+
+/* ==========================================
+   9. CLICKABLE CONTACTS & ACTION PILLS
+   ========================================== */
+.contact-action-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+}
+
+.clickable-contact {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--neon-cyan);
+    text-decoration: none;
+    padding: 3px 8px;
+    border-radius: var(--radius-sm);
+    background: rgba(0, 240, 255, 0.08);
+    border: 1px solid rgba(0, 240, 255, 0.25);
+    transition: background-color var(--transition-fast), border-color var(--transition-fast), transform var(--transition-fast);
+    word-break: break-all;
+}
+
+.clickable-contact:hover {
+    background: rgba(0, 240, 255, 0.18);
+    border-color: rgba(0, 240, 255, 0.5);
+    transform: translateY(-1px);
+    text-shadow: 0 0 10px rgba(0, 240, 255, 0.6);
+}
+
+.clickable-phone {
+    color: var(--neon-emerald);
+    background: rgba(0, 255, 163, 0.08);
+    border-color: rgba(0, 255, 163, 0.25);
+}
+
+.clickable-phone:hover {
+    background: rgba(0, 255, 163, 0.18);
+    border-color: rgba(0, 255, 163, 0.5);
+    text-shadow: 0 0 10px rgba(0, 255, 163, 0.6);
+}
+
+.btn-copy-tag {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 26px;
+    height: 26px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--item-border);
+    background: var(--item-bg);
+    color: var(--color-muted);
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: background-color var(--transition-fast), color var(--transition-fast), transform var(--transition-fast);
+}
+
+.btn-copy-tag:hover {
+    background: rgba(255, 255, 255, 0.18);
+    color: var(--color-ink);
+    transform: scale(1.1);
+}
+
+.btn-copy-tag:active {
+    transform: scale(0.92);
+}
+
+.extra-tag-link {
+    text-decoration: none;
+    color: var(--color-ink);
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    transition: border-color var(--transition-fast), background-color var(--transition-fast), transform var(--transition-fast);
+}
+
+.extra-tag-link:hover {
+    border-color: var(--neon-cyan);
+    background: rgba(0, 240, 255, 0.12);
+    transform: translateY(-1px);
+}
+
+/* ==========================================
+   10. MODAL FORM VALIDATION SHAKE & ERRORS
+   ========================================== */
+.modal-shake {
+    animation: modalShake 0.42s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+}
+
+@keyframes modalShake {
+    10%, 90% { transform: translate3d(-3px, 0, 0); }
+    20%, 80% { transform: translate3d(5px, 0, 0); }
+    30%, 50%, 70% { transform: translate3d(-6px, 0, 0); }
+    40%, 60% { transform: translate3d(6px, 0, 0); }
+}
+
+.input-error {
+    border-color: var(--neon-magenta) !important;
+    background-color: rgba(255, 0, 127, 0.06) !important;
+    box-shadow: 0 0 12px rgba(255, 0, 127, 0.35) !important;
+}
+
+/* ==========================================
+   11. CLICKABLE LOGO BUTTONS
+   ========================================== */
+.sidebar-brand-btn,
+.footer-logo-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: transparent;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    text-align: left;
+    color: inherit;
+    transition: transform var(--transition-fast), opacity var(--transition-fast);
+}
+
+.sidebar-brand-btn:hover,
+.footer-logo-btn:hover {
+    transform: scale(1.03);
+    opacity: 0.95;
+}
+
+.sidebar-brand-btn:active,
+.footer-logo-btn:active {
+    transform: scale(0.97);
+}

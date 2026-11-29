@@ -7,6 +7,7 @@
 import { store } from '../state.js';
 import { icons } from './icons.js';
 import { triggerTaskCelebration } from './confetti.js';
+import { showToast } from './toast.js';
 
 let activeClientId = null;
 
@@ -141,12 +142,72 @@ function renderDrawerContent() {
         if (entries.length === 0) {
             fieldsContainer.innerHTML = '<span class="text-muted" style="font-size:0.85rem">No custom workspace details saved.</span>';
         } else {
-            fieldsContainer.innerHTML = entries.map(([key, val]) => `
-                <div class="drawer-field-card">
-                    <span class="drawer-field-label">${escapeHtml(key)}</span>
-                    <span class="drawer-field-value">${escapeHtml(String(val || '—'))}</span>
-                </div>
-            `).join('');
+            fieldsContainer.innerHTML = entries.map(([key, val]) => {
+                const valStr = String(val || '').trim();
+                const isEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/i.test(valStr) || /email|mail/i.test(key);
+                const isPhone = /^[\+]?[(]?[0-9]{3}[)]?[-\s\.]?[0-9]{3}[-\s\.]?[0-9]{4,6}$/.test(valStr) || /phone|tel|mobile/i.test(key);
+                const isUrl = /^https?:\/\//i.test(valStr) || /^(www\.|[a-z0-9\-]+\.(com|org|io|dev|app|net|co))/i.test(valStr) || /url|link|figma|repo/i.test(key);
+
+                let valueMarkup = '';
+                if (isEmail && valStr) {
+                    valueMarkup = `
+                        <div class="contact-action-row">
+                            <a href="mailto:${escapeHtml(valStr)}" class="clickable-contact clickable-email" title="Send email">
+                                <span class="contact-icon" aria-hidden="true">${icons.mail}</span>
+                                <span>${escapeHtml(valStr)}</span>
+                            </a>
+                            <button type="button" class="btn-copy-tag" data-copy-val="${escapeHtml(valStr)}" title="Copy email address" aria-label="Copy email">
+                                ${icons.copy}
+                            </button>
+                        </div>
+                    `;
+                } else if (isPhone && valStr) {
+                    const cleanTel = valStr.replace(/[^\d+]/g, '');
+                    valueMarkup = `
+                        <div class="contact-action-row">
+                            <a href="tel:${escapeHtml(cleanTel)}" class="clickable-contact clickable-phone" title="Call number">
+                                <span class="contact-icon" aria-hidden="true">${icons.phone}</span>
+                                <span>${escapeHtml(valStr)}</span>
+                            </a>
+                            <button type="button" class="btn-copy-tag" data-copy-val="${escapeHtml(valStr)}" title="Copy phone number" aria-label="Copy phone">
+                                ${icons.copy}
+                            </button>
+                        </div>
+                    `;
+                } else if (isUrl && valStr) {
+                    const cleanHref = /^https?:\/\//i.test(valStr) ? valStr : `https://${valStr}`;
+                    valueMarkup = `
+                        <a href="${escapeHtml(cleanHref)}" target="_blank" rel="noopener noreferrer" class="clickable-contact clickable-url" title="Open external link">
+                            <span>${escapeHtml(valStr)}</span>
+                            <span class="contact-icon" aria-hidden="true">${icons.externalLink}</span>
+                        </a>
+                    `;
+                } else {
+                    valueMarkup = `<span class="drawer-field-value">${escapeHtml(valStr || '—')}</span>`;
+                }
+
+                return `
+                    <div class="drawer-field-card">
+                        <span class="drawer-field-label">${escapeHtml(key)}</span>
+                        ${valueMarkup}
+                    </div>
+                `;
+            }).join('');
+
+            // Wire copy buttons in drawer
+            fieldsContainer.querySelectorAll('[data-copy-val]').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    const text = btn.dataset.copyVal;
+                    if (navigator.clipboard) {
+                        navigator.clipboard.writeText(text).then(() => {
+                            showToast(`Copied "${text}" to clipboard`, 'success');
+                        }).catch(() => {
+                            showToast(`Copied to clipboard`, 'success');
+                        });
+                    }
+                });
+            });
         }
     }
 

@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <defs>
+    <!-- Dark obsidian gradient background -->
+    <radialGradient id="bgGlow" cx="50%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#141c2e"/>
+      <stop offset="60%" stop-color="#0a0e18"/>
+      <stop offset="100%" stop-color="#05070c"/>
+    </radialGradient>
+
+    <!-- Neon liquid glass gradients -->
+    <linearGradient id="neonCyan" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#00f0ff"/>
+      <stop offset="50%" stop-color="#7000ff"/>
+      <stop offset="100%" stop-color="#ff007f"/>
+    </linearGradient>
+
+    <linearGradient id="glassSheen" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="rgba(255,255,255,0.85)"/>
+      <stop offset="35%" stop-color="rgba(255,255,255,0.2)"/>
+      <stop offset="100%" stop-color="rgba(255,255,255,0)"/>
+    </linearGradient>
+
+    <!-- Glow filters -->
+    <filter id="neonBloom" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="3" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Rounded Squircle Base (Apple style glass badge) -->
+  <rect x="2" y="2" width="60" height="60" rx="16" fill="url(#bgGlow)" stroke="rgba(255,255,255,0.18)" stroke-width="1.5"/>
+  
+  <!-- Subtle Internal Specular Rim -->
+  <rect x="3.5" y="3.5" width="57" height="28" rx="14" fill="url(#glassSheen)" opacity="0.35"/>
+
+  <!-- Glowing L Monogram / Interlocking Node Glyph -->
+  <!-- Glowing Stem -->
+  <path d="M22 14 L22 42 A 8 8 0 0 0 30 50 L46 50" 
+        fill="none" 
+        stroke="url(#neonCyan)" 
+        stroke-width="7" 
+        stroke-linecap="round" 
+        stroke-linejoin="round"
+        filter="url(#neonBloom)"/>
+
+  <!-- Core Crisp Highlight Path -->
+  <path d="M22 14 L22 42 A 8 8 0 0 0 30 50 L46 50" 
+        fill="none" 
+        stroke="#ffffff" 
+        stroke-width="2.5" 
+        stroke-linecap="round" 
+        stroke-linejoin="round"
+        opacity="0.95"/>
+
+  <!-- Futuristic Sparkle Node at Top of L -->
+  <circle cx="22" cy="14" r="3.5" fill="#00f0ff" filter="url(#neonBloom)"/>
+  <circle cx="22" cy="14" r="1.5" fill="#ffffff"/>
+
+  <!-- Futuristic Sparkle Node at End of L Foot -->
+  <circle cx="46" cy="50" r="3.5" fill="#ff007f" filter="url(#neonBloom)"/>
+  <circle cx="46" cy="50" r="1.5" fill="#ffffff"/>
+
+  <!-- Orbiting Satellite Dot (Connected Experiences) -->
+  <circle cx="44" cy="22" r="3" fill="#00f0ff" opacity="0.9"/>
+  <circle cx="44" cy="22" r="1" fill="#ffffff"/>
+  <path d="M26 30 Q 36 20 42 22" fill="none" stroke="rgba(0, 240, 255, 0.4)" stroke-width="1.5" stroke-dasharray="2,3"/>
+</svg>

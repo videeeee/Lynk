@@ -4,10 +4,38 @@
 <head>
     <meta charset="UTF-8">
     <!-- Ensures proper mobile scaling on phones like iPhone SE (375px) -->
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Lynk — Connected Client Experiences</title>
-    <!-- Favicon / theme placeholder -->
-    <meta name="description" content="Manage clients, tasks, and documents with dynamic workspace customization.">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Overview — Lynk | Connected Client Experiences</title>
+    
+    <!-- Favicon & Touch Icons -->
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="alternate icon" href="favicon.ico">
+    <link rel="apple-touch-icon" href="favicon.svg">
+    
+    <!-- Meta Descriptions & SEO -->
+    <meta name="description" content="Lynk is a futuristic liquid glass client workspace. Track accounts, client deliverables, contracts, and dynamic schemas in real time.">
+    <meta name="keywords" content="client management, deliverables, liquid glass, workspace, CRM, freelancing">
+    <meta name="author" content="Lynk Systems">
+    <meta name="theme-color" content="#060911">
+    <meta name="color-scheme" content="dark light">
+
+    <!-- Open Graph / Social Sharing -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://github.com/videeeee/Lynk">
+    <meta property="og:title" content="Lynk — Connected Client Experiences">
+    <meta property="og:description" content="Futuristic liquid glass client management interface with real-time deliverables tracking and dynamic workspace personas.">
+    <meta property="og:site_name" content="Lynk">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Lynk — Connected Client Experiences">
+    <meta name="twitter:description" content="Futuristic liquid glass client management interface with real-time deliverables tracking.">
+
+    <!-- Apple Web App Metas -->
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Lynk">
+
     <!-- Stylesheet links: split into modular CSS files -->
     <link rel="stylesheet" href="css/tokens.css">
     <link rel="stylesheet" href="css/base.css">
@@ -26,12 +54,12 @@
         <!-- 1. SIDEBAR NAVIGATION                      -->
         <!-- ========================================== -->
         <aside class="sidebar glass" aria-label="Main Navigation">
-            <div class="sidebar-brand">
+            <button type="button" class="sidebar-brand-btn" id="sidebar-logo-btn" aria-label="Return to Overview Dashboard" title="Lynk — Return to Dashboard">
                 <span class="logo-mark" aria-hidden="true">
                     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></svg>
                 </span>
-                <h1 class="logo-text">Lynk</h1>
-            </div>
+                <span class="logo-text">Lynk</span>
+            </button>
 
             <!-- Pill-style navigation links -->
             <nav class="nav-menu" aria-label="Workspace views">
@@ -80,15 +108,22 @@
 
             <!-- TOP BAR: Search + Primary Action -->
             <header class="topbar glass">
-                <div class="search-box">
-                    <label for="global-search" class="visually-hidden">Search clients and tasks</label>
-                    <span class="search-icon" aria-hidden="true">
-                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-                    </span>
-                    <input type="search" id="global-search" placeholder="Search clients, tasks..." autocomplete="off">
+                <div class="topbar-left">
+                    <!-- Mobile Menu Hamburger Button (visible on mobile / <= 900px) -->
+                    <button type="button" class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-nav-drawer">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
+                    </button>
+
+                    <div class="search-box">
+                        <label for="global-search" class="visually-hidden">Search clients and tasks</label>
+                        <span class="search-icon" aria-hidden="true">
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                        </span>
+                        <input type="search" id="global-search" placeholder="Search clients, tasks..." autocomplete="off">
+                    </div>
                 </div>
 
-                <div class="topbar-actions" style="display: flex; align-items: center; gap: 12px;">
+                <div class="topbar-actions">
                     <!-- Sound FX Synthesizer Toggle -->
                     <button type="button" class="sound-pill active" id="sound-toggle-btn" aria-label="Toggle sound effects" title="Toggle glass audio effects">
                         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="sound-icon"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
@@ -140,7 +175,7 @@
                         <article class="stat-card glass" data-card="active">
                             <div class="stat-card-header">
                                 <h3 class="stat-label">Active Clients</h3>
-                                <span class="stat-pill-indicator stat-cyan">+78% Active</span>
+                                <span class="stat-pill-indicator stat-cyan" id="stat-active-rate">0% Active</span>
                             </div>
                             <p class="stat-number" id="stat-active-clients">0</p>
                             <span class="stat-meta" id="stat-total-clients">0 total</span>
@@ -167,7 +202,7 @@
                         <article class="stat-card glass" data-card="overdue">
                             <div class="stat-card-header">
                                 <h3 class="stat-label">Overdue</h3>
-                                <span class="stat-pill-indicator stat-amber">Action Req.</span>
+                                <span class="stat-pill-indicator stat-amber" id="stat-overdue-rate">All On Track</span>
                             </div>
                             <p class="stat-number text-peach" id="stat-overdue-tasks">0</p>
                             <span class="stat-meta">Need attention</span>
@@ -317,7 +352,8 @@
                                 <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></svg>
                             </span>
                             <h3>All caught up!</h3>
-                            <p>No active tasks remaining. Add a task to track deliverables.</p>
+                            <p>No active tasks remaining. Add a deliverable task to track progress.</p>
+                            <button type="button" class="btn btn-secondary" id="empty-add-task-btn" style="margin-top: 12px;">+ New Task</button>
                         </div>
                     </div>
                 </section>
@@ -345,6 +381,7 @@
                             </span>
                             <h3>No documents attached yet</h3>
                             <p>Save external links, agreements, and design links for your clients.</p>
+                            <button type="button" class="btn btn-secondary" id="empty-add-doc-btn" style="margin-top: 12px;">+ Add Document</button>
                         </div>
                     </div>
                 </section>
@@ -457,7 +494,65 @@
                     </div>
                 </section>
 
+                <!-- --------------------------------------- -->
+                <!-- VIEW 6: 404 NOT FOUND                  -->
+                <!-- --------------------------------------- -->
+                <section class="view" id="view-404" aria-labelledby="heading-404" hidden>
+                    <div class="panel not-found-card glass">
+                        <div class="not-found-badge">
+                            <span class="error-glow-number">404</span>
+                        </div>
+                        <h2 id="heading-404" class="not-found-title">Workspace Coordinates Not Found</h2>
+                        <p class="not-found-desc">
+                            The requested view, client record, or deliverable route does not exist in this quantum glass workspace.
+                        </p>
+                        <div class="not-found-actions">
+                            <button type="button" class="btn btn-primary" id="btn-404-home">
+                                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+                                Return to Dashboard
+                            </button>
+                            <button type="button" class="btn btn-secondary" id="btn-404-clients">
+                                View All Clients
+                            </button>
+                        </div>
+                    </div>
+                </section>
+
             </main>
+
+            <!-- ========================================== -->
+            <!-- APP FOOTER                                 -->
+            <!-- ========================================== -->
+            <footer class="app-footer glass" role="contentinfo">
+                <div class="footer-inner">
+                    <div class="footer-brand">
+                        <button type="button" class="footer-logo-btn" id="footer-logo-btn" aria-label="Return to Dashboard">
+                            <span class="logo-mark" aria-hidden="true">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></svg>
+                            </span>
+                            <span class="footer-logo-text">Lynk</span>
+                        </button>
+                        <span class="footer-tagline">Connected Client Experiences</span>
+                    </div>
+
+                    <nav class="footer-nav" aria-label="Footer quick navigation">
+                        <button type="button" class="footer-nav-btn" data-footer-view="dashboard">Overview</button>
+                        <button type="button" class="footer-nav-btn" data-footer-view="clients">Clients</button>
+                        <button type="button" class="footer-nav-btn" data-footer-view="tasks">Tasks</button>
+                        <button type="button" class="footer-nav-btn" data-footer-view="documents">Documents</button>
+                        <button type="button" class="footer-nav-btn" data-footer-view="settings">Settings</button>
+                        <a href="https://github.com/videeeee/Lynk" target="_blank" rel="noopener noreferrer" class="footer-nav-link footer-github-link" title="Source repository on GitHub">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
+                            GitHub
+                        </a>
+                    </nav>
+                </div>
+                <div class="footer-bottom">
+                    <p class="copyright-line">
+                        &copy; <span id="copyright-year">2026</span> Lynk Systems Inc. Built with pure Vanilla HTML, CSS &amp; Modern ES Modules.
+                    </p>
+                </div>
+            </footer>
         </div>
     </div>
 
@@ -659,6 +754,66 @@
 
     <!-- Drawer Backdrop Overlay -->
     <div class="drawer-backdrop" id="drawer-backdrop" aria-hidden="true"></div>
+
+    <!-- ========================================== -->
+    <!-- MOBILE NAVIGATION OFF-CANVAS DRAWER        -->
+    <!-- ========================================== -->
+    <aside class="mobile-nav-drawer glass" id="mobile-nav-drawer" aria-label="Mobile Navigation" aria-hidden="true">
+        <div class="mobile-drawer-header">
+            <button type="button" class="sidebar-brand-btn" id="mobile-logo-btn" aria-label="Return to Overview Dashboard">
+                <span class="logo-mark" aria-hidden="true">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></svg>
+                </span>
+                <span class="logo-text">Lynk</span>
+            </button>
+            <button type="button" class="modal-close-btn" id="mobile-drawer-close" aria-label="Close navigation menu">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+            </button>
+        </div>
+
+        <nav class="mobile-nav-menu" aria-label="Mobile workspace views">
+            <button type="button" class="nav-item active" data-view="dashboard" aria-current="page">
+                <span class="nav-icon" aria-hidden="true">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/></svg>
+                </span>
+                <span>Dashboard</span>
+            </button>
+            <button type="button" class="nav-item" data-view="clients">
+                <span class="nav-icon" aria-hidden="true">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                </span>
+                <span>Clients</span>
+            </button>
+            <button type="button" class="nav-item" data-view="tasks">
+                <span class="nav-icon" aria-hidden="true">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 11 3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+                </span>
+                <span>Tasks</span>
+            </button>
+            <button type="button" class="nav-item" data-view="documents">
+                <span class="nav-icon" aria-hidden="true">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/></svg>
+                </span>
+                <span>Documents</span>
+            </button>
+            <button type="button" class="nav-item" data-view="settings">
+                <span class="nav-icon" aria-hidden="true">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>
+                </span>
+                <span>Settings</span>
+            </button>
+        </nav>
+
+        <div class="mobile-drawer-footer">
+            <span class="workspace-pill" id="mobile-workspace-badge">Freelancer</span>
+        </div>
+    </aside>
+
+    <!-- Mobile Drawer Backdrop Overlay -->
+    <div class="mobile-nav-backdrop" id="mobile-nav-backdrop" aria-hidden="true"></div>
+
+    <!-- Floating Liquid Glass Toast Container -->
+    <div id="toast-container" class="toast-container" aria-live="polite"></div>
 
     <!-- Main JS Application Entry Point -->
     <script type="module" src="js/app.js"></script>

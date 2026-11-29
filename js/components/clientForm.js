@@ -5,6 +5,7 @@
  */
 
 import { store } from '../state.js';
+import { showToast } from './toast.js';
 
 let isEditing = false;
 let editingClientId = null;
@@ -141,10 +142,17 @@ function handleFormSubmit(form, modal) {
     const deadline = formData.get('deadline') || '';
 
     // Validation
+    const nameInput = document.getElementById('core-client-name');
     const nameError = document.getElementById('error-client-name');
     if (!name) {
         if (nameError) nameError.textContent = 'Please enter a client name.';
-        document.getElementById('core-client-name').focus();
+        if (nameInput) {
+            nameInput.classList.add('input-error');
+            nameInput.focus();
+        }
+        modal.classList.add('modal-shake');
+        setTimeout(() => modal.classList.remove('modal-shake'), 450);
+        showToast('Please enter a valid client name.', 'error');
         return;
     }
 
@@ -159,8 +167,10 @@ function handleFormSubmit(form, modal) {
 
     if (isEditing && editingClientId) {
         store.updateClient(editingClientId, { name, status, deadline, extra });
+        showToast(`Client "${name}" updated successfully.`, 'success');
     } else {
         store.addClient({ name, status, deadline, extra });
+        showToast(`Client "${name}" created successfully.`, 'success');
     }
 
     modal.close();
@@ -168,8 +178,10 @@ function handleFormSubmit(form, modal) {
 }
 
 function clearErrors() {
+    const nameInput = document.getElementById('core-client-name');
     const nameError = document.getElementById('error-client-name');
     if (nameError) nameError.textContent = '';
+    if (nameInput) nameInput.classList.remove('input-error');
 }
 
 function escapeHtml(str) {

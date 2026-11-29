@@ -58,28 +58,52 @@ const INITIAL_CLIENTS = [
         name: 'Twyne Studio',
         status: 'active',
         deadline: '2026-10-24',
-        extra: { project: 'Brand & Web Identity', rate: '$4,500 fixed', deliverables: 'Homepage + UI Kit' }
+        extra: { 
+            email: 'alex@twynestudio.io', 
+            phone: '+1 (415) 892-1049', 
+            project: 'Brand & Web Identity', 
+            rate: '$4,500 fixed', 
+            deliverables: 'Homepage + UI Kit' 
+        }
     },
     {
         id: 'client-2',
         name: 'Aumyaa Logistics',
         status: 'pending',
         deadline: '2026-11-05',
-        extra: { project: 'Fleet Portal UI', rate: '$85/hr', deliverables: 'Dashboard wireframes' }
+        extra: { 
+            email: 'ops@aumyaa.com', 
+            phone: '+1 (408) 555-0198', 
+            project: 'Fleet Portal UI', 
+            rate: '$85/hr', 
+            deliverables: 'Dashboard wireframes' 
+        }
     },
     {
         id: 'client-3',
         name: 'Uduge Health',
         status: 'overdue',
         deadline: '2026-10-02',
-        extra: { project: 'Telehealth Mobile App', rate: '$12,000', deliverables: 'iOS prototype' }
+        extra: { 
+            email: 'care@udugehealth.org', 
+            phone: '+1 (206) 555-0144', 
+            project: 'Telehealth Mobile App', 
+            rate: '$12,000', 
+            deliverables: 'iOS prototype' 
+        }
     },
     {
         id: 'client-4',
         name: 'Pashupati AI',
         status: 'completed',
         deadline: '2026-09-30',
-        extra: { project: 'Landing Page Revamp', rate: '$3,200', deliverables: 'Responsive site' }
+        extra: { 
+            email: 'team@pashupatiai.tech', 
+            phone: '+1 (650) 555-0182', 
+            project: 'Landing Page Revamp', 
+            rate: '$3,200', 
+            deliverables: 'Responsive site' 
+        }
     }
 ];
 

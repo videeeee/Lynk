@@ -25,16 +25,22 @@ export function renderDashboard(state) {
 
     // 2. Animate Stat Numbers in DOM with rolling counters
     const elActive = document.getElementById('stat-active-clients');
+    const elActiveRate = document.getElementById('stat-active-rate');
     const elTotal = document.getElementById('stat-total-clients');
     const elOpen = document.getElementById('stat-open-tasks');
     const elCompleted = document.getElementById('stat-completed-tasks');
     const elOverdue = document.getElementById('stat-overdue-tasks');
+    const elOverdueRate = document.getElementById('stat-overdue-rate');
+
+    const activeRate = totalClientsCount > 0 ? Math.round((activeClientsCount / totalClientsCount) * 100) : 0;
 
     if (elActive) animateCount(elActive, activeClientsCount);
-    if (elTotal) elTotal.textContent = `${totalClientsCount} total active workspaces`;
+    if (elActiveRate) elActiveRate.textContent = `${activeRate}% Active`;
+    if (elTotal) elTotal.textContent = `${totalClientsCount} total registered clients`;
     if (elOpen) animateCount(elOpen, openTasksCount);
     if (elCompleted) animateCount(elCompleted, completedTasksCount);
     if (elOverdue) animateCount(elOverdue, overdueTasksCount);
+    if (elOverdueRate) elOverdueRate.textContent = overdueTasksCount > 0 ? `${overdueTasksCount} Action Req.` : 'All On Track';
 
     // 3. Render Upcoming Deadlines List
     const deadlinesList = document.getElementById('upcoming-deadlines-list');

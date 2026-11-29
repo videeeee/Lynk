@@ -5,6 +5,7 @@
 
 import { store } from '../state.js';
 import { initFormBuilder, renderFormBuilder } from '../components/formBuilder.js';
+import { showToast } from '../components/toast.js';
 
 export function initSettingsView() {
     initFormBuilder();
@@ -44,6 +45,7 @@ export function initSettingsView() {
         resetBtn.addEventListener('click', () => {
             if (confirm('Reset Lynk back to sample demo data? Any custom clients will be restored to default.')) {
                 store.resetDemoData();
+                showToast('Sample demo workspace restored.', 'info');
             }
         });
     }
@@ -54,6 +56,7 @@ export function initSettingsView() {
         clearBtn.addEventListener('click', () => {
             if (confirm('Are you sure you want to delete ALL clients, tasks, and documents? This cannot be undone.')) {
                 store.clearAllData();
+                showToast('All workspace data has been cleared.', 'info');
             }
         });
     }
@@ -65,7 +68,7 @@ export function initSettingsView() {
 function handleExportCSV() {
     const { clients, workspaces, currentWorkspace } = store.getState();
     if (clients.length === 0) {
-        alert('No clients available to export.');
+        showToast('No clients available to export.', 'error');
         return;
     }
 
@@ -87,6 +90,7 @@ function handleExportCSV() {
 
     const csvContent = [headers.map(escapeCsvValue).join(','), ...rows].join('\r\n');
     downloadBlob(csvContent, 'lynk-clients.csv', 'text/csv;charset=utf-8;');
+    showToast('Clients CSV file downloaded.', 'success');
 }
 
 /**
@@ -96,6 +100,7 @@ function handleExportJSON() {
     const state = store.getState();
     const jsonStr = JSON.stringify(state, null, 2);
     downloadBlob(jsonStr, `lynk-backup-${new Date().toISOString().split('T')[0]}.json`, 'application/json');
+    showToast('Full workspace JSON backup exported.', 'success');
 }
 
 /**
@@ -109,11 +114,14 @@ function handleImportJSON(e) {
     reader.onload = (event) => {
         try {
             const parsed = JSON.parse(event.target.result);
+            if (!parsed || typeof parsed !== 'object') {
+                throw new Error('Invalid JSON structure');
+            }
             store.restoreState(parsed);
-            alert('Workspace backup restored successfully!');
+            showToast('Workspace backup restored successfully!', 'success');
             e.target.value = ''; // Reset input
         } catch (err) {
-            alert('Failed to parse backup file: ' + err.message);
+            showToast('Failed to parse backup file: ' + err.message, 'error');
         }
     };
     reader.readAsText(file);
