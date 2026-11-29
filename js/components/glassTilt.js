@@ -1,21 +1,27 @@
 /**
  * js/components/glassTilt.js
- * Apple Liquid Glass Physics, Cursor Spotlight & Magnetic Engine.
- * Provides authentic VisionOS / macOS Sequoia liquid glass behavior:
- * - Dynamic cursor spotlight coordinates (--mouse-x, --mouse-y)
- * - Magnetic elastic pull on buttons and pills (--mag-x, --mag-y)
- * - 3D refractive tilt on glass cards (--rotate-x, --rotate-y)
- * - Liquid wave ripple on clicks
+ * Liquid Glass Physics, Cursor Spotlight & Magnetic Engine.
+ * Performance-optimized: single-initialization guard, RAF-debounced pointer movement.
  */
 
+let isInitialized = false;
+
 export function initLiquidGlassEffects() {
+    if (isInitialized) return;
+    isInitialized = true;
+
     let activeElement = null;
     let isCard = false;
     let isButton = false;
     let rect = null;
+    let pendingRaf = null;
+    let lastMouseEvent = null;
 
-    // Document-level mouse tracking for all static & dynamic glass elements
-    document.addEventListener('mousemove', (e) => {
+    function applyTilt() {
+        pendingRaf = null;
+        if (!lastMouseEvent) return;
+
+        const e = lastMouseEvent;
         const target = e.target.closest('.stat-card, .widget-card, .panel, .doc-card, .btn, .theme-switch-pill, .pill-filter, .nav-item');
 
         if (!target) {
@@ -34,44 +40,54 @@ export function initLiquidGlassEffects() {
             isButton = target.matches('.btn, .theme-switch-pill, .pill-filter, .nav-item');
         }
 
+        if (!rect) return;
+
         const x = e.clientX - rect.left;
         const y = e.clientY - rect.top;
 
-        // Set CSS variables for liquid spotlight sheen
         target.style.setProperty('--mouse-x', `${x}px`);
         target.style.setProperty('--mouse-y', `${y}px`);
 
         if (isCard) {
-            // Smooth 3D tilt calculation (max 3.2 deg)
             const centerX = rect.width / 2;
             const centerY = rect.height / 2;
-            const rx = ((y - centerY) / centerY) * -3.2;
-            const ry = ((x - centerX) / centerX) * 3.2;
+            const rx = ((y - centerY) / centerY) * -2.8;
+            const ry = ((x - centerX) / centerX) * 2.8;
 
             target.style.setProperty('--rotate-x', `${rx.toFixed(2)}deg`);
             target.style.setProperty('--rotate-y', `${ry.toFixed(2)}deg`);
-            target.style.setProperty('--lift-y', '-3px');
+            target.style.setProperty('--lift-y', '-2px');
         } else if (isButton) {
-            // Elastic magnetic pull towards cursor (max 3.5px)
             const centerX = rect.width / 2;
             const centerY = rect.height / 2;
-            const magX = ((x - centerX) / centerX) * 3.5;
-            const magY = ((y - centerY) / centerY) * 3.5;
+            const magX = ((x - centerX) / centerX) * 2.5;
+            const magY = ((y - centerY) / centerY) * 2.5;
 
             target.style.setProperty('--mag-x', `${magX.toFixed(2)}px`);
             target.style.setProperty('--mag-y', `${magY.toFixed(2)}px`);
         }
-    });
+    }
+
+    document.addEventListener('mousemove', (e) => {
+        lastMouseEvent = e;
+        if (!pendingRaf) {
+            pendingRaf = requestAnimationFrame(applyTilt);
+        }
+    }, { passive: true });
 
     document.addEventListener('mouseleave', () => {
         if (activeElement) {
             resetElement(activeElement);
             activeElement = null;
         }
+        if (pendingRaf) {
+            cancelAnimationFrame(pendingRaf);
+            pendingRaf = null;
+        }
     });
 
-    // Reset element smoothly to resting position
     function resetElement(el) {
+        if (!el) return;
         el.style.setProperty('--rotate-x', '0deg');
         el.style.setProperty('--rotate-y', '0deg');
         el.style.setProperty('--lift-y', '0px');
@@ -79,7 +95,7 @@ export function initLiquidGlassEffects() {
         el.style.setProperty('--mag-y', '0px');
     }
 
-    // Liquid Click Ripple on Buttons & Interactive Elements
+    // Ripple effect on click
     document.addEventListener('pointerdown', (e) => {
         const btn = e.target.closest('.btn, .theme-switch-pill, .pill-filter');
         if (!btn) return;
@@ -88,7 +104,6 @@ export function initLiquidGlassEffects() {
         const rx = e.clientX - bRect.left;
         const ry = e.clientY - bRect.top;
 
-        // Create liquid ripple element
         const ripple = document.createElement('span');
         ripple.className = 'liquid-ripple';
         ripple.style.left = `${rx}px`;
@@ -96,9 +111,8 @@ export function initLiquidGlassEffects() {
 
         btn.appendChild(ripple);
 
-        // Remove after animation completes
         setTimeout(() => {
             ripple.remove();
-        }, 600);
-    });
+        }, 500);
+    }, { passive: true });
 }

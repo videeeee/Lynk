@@ -1,11 +1,10 @@
 /**
  * js/components/caustics.js
  * Optical Caustic Beam, Corner Specular Glints & Interactive Neon Micro-Sparkles.
- * Simulates high-end liquid crystal refraction across the marble/glass surface.
+ * Performance-optimized: sleeps RAF render loop when no particles are active.
  */
 
 export function initCaustics() {
-    // 1. Create Caustic Canvas Overlay for interactive sparkle physics
     const canvas = document.createElement('canvas');
     canvas.id = 'caustics-canvas';
     canvas.style.position = 'fixed';
@@ -17,17 +16,19 @@ export function initCaustics() {
     const ctx = canvas.getContext('2d');
     let width = (canvas.width = window.innerWidth);
     let height = (canvas.height = window.innerHeight);
+    let isRunning = false;
 
     window.addEventListener('resize', () => {
         width = canvas.width = window.innerWidth;
         height = canvas.height = window.innerHeight;
-    });
+    }, { passive: true });
 
     const particles = [];
     const colors = ['#00f0ff', '#ff007f', '#0077ff', '#00ffa3', '#ffffff', '#ff9900'];
 
     /**
-     * Spawns a burst of neon micro-sparkles at screen coordinates (x, y)
+     * Spawns a burst of micro-sparkles at screen coordinates (x, y).
+     * Automatically wakes up the animation loop if dormant.
      */
     function spawnSparkles(x, y, count = 12) {
         for (let i = 0; i < count; i++) {
@@ -46,9 +47,14 @@ export function initCaustics() {
                 vRot: (Math.random() - 0.5) * 0.2
             });
         }
+
+        if (!isRunning && particles.length > 0) {
+            isRunning = true;
+            requestAnimationFrame(renderLoop);
+        }
     }
 
-    // Expose spawnSparkles globally on window for task completion integration
+    // Expose spawnSparkles globally on window for celebration triggers
     window.spawnNeonSparkles = spawnSparkles;
 
     // Spawn micro-sparkles on button click
@@ -57,10 +63,16 @@ export function initCaustics() {
         if (btn) {
             spawnSparkles(e.clientX, e.clientY, 8);
         }
-    });
+    }, { passive: true });
 
-    // Particle render loop
+    // Particle render loop: sleeps when particle count reaches zero
     function renderLoop() {
+        if (particles.length === 0) {
+            ctx.clearRect(0, 0, width, height);
+            isRunning = false;
+            return; // Go to sleep, zero CPU usage
+        }
+
         ctx.clearRect(0, 0, width, height);
 
         for (let i = particles.length - 1; i >= 0; i--) {
@@ -85,7 +97,7 @@ export function initCaustics() {
             ctx.translate(p.x, p.y);
             ctx.rotate(p.rotation);
 
-            // Draw diamond / 4-point crystal flare
+            // Draw 4-point diamond flare
             ctx.beginPath();
             ctx.moveTo(0, -p.size * 1.5);
             ctx.lineTo(p.size * 0.6, 0);
@@ -99,6 +111,4 @@ export function initCaustics() {
 
         requestAnimationFrame(renderLoop);
     }
-
-    renderLoop();
 }

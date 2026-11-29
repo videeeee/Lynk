@@ -106,7 +106,9 @@ function initSmoothScroll() {
         });
 
         function raf(time) {
-            lenisInstance.raf(time);
+            if (document.body.classList.contains('layout-marketing')) {
+                lenisInstance.raf(time);
+            }
             requestAnimationFrame(raf);
         }
         requestAnimationFrame(raf);
@@ -180,6 +182,7 @@ function initArtifactParallax() {
     if (prefersReducedMotion) return;
 
     heroStage.addEventListener('mousemove', (e) => {
+        if (!document.body.classList.contains('layout-marketing')) return;
         const rect = heroStage.getBoundingClientRect();
         const normX = ((e.clientX - rect.left) / rect.width) - 0.5;
         const normY = ((e.clientY - rect.top) / rect.height) - 0.5;

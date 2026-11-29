@@ -157,6 +157,9 @@ export function switchView(viewName) {
 
     // 4. Update URL hash cleanly without reload
     window.history.replaceState(null, '', `#${target}`);
+
+    // 5. Render only the active target view on switch
+    renderCurrentView(store.getState(), target);
 }
 
 /**
@@ -312,14 +315,33 @@ function escapeHtml(str) {
         .replace(/'/g, '&#039;');
 }
 
+// Helper: Renders only the active view on state updates or navigation
+function renderCurrentView(state, viewName = currentView) {
+    switch (viewName) {
+        case 'home':
+            renderHome(state);
+            break;
+        case 'dashboard':
+            renderDashboard(state);
+            break;
+        case 'clients':
+            renderClients(state);
+            break;
+        case 'tasks':
+            renderTasks(state);
+            break;
+        case 'documents':
+            renderDocuments(state);
+            break;
+        case 'settings':
+            renderSettings(state);
+            break;
+    }
+}
+
 // Master Render Function: called whenever state updates in store
 function renderApp(state) {
-    renderHome(state);
-    renderDashboard(state);
-    renderClients(state);
-    renderTasks(state);
-    renderDocuments(state);
-    renderSettings(state);
+    renderCurrentView(state, currentView);
     updateDrawerIfOpen(state);
     updatePersonaPills(state.currentWorkspace);
     renderTopbarAuth(state);
@@ -331,8 +353,6 @@ function renderApp(state) {
     const label = state.user?.isLoggedIn && state.user.businessName ? state.user.businessName : (activeWorkspaceObj ? activeWorkspaceObj.label : state.currentWorkspace);
     if (desktopBadge) desktopBadge.textContent = label;
     if (mobileBadge) mobileBadge.textContent = label;
-
-    initLiquidGlassEffects();
 }
 
 // App Initialization
