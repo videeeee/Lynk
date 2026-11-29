@@ -27,7 +27,7 @@ let currentView = 'home';
 const VALID_VIEWS = ['home', 'dashboard', 'clients', 'tasks', 'documents', 'settings'];
 
 const PAGE_TITLES = {
-    home: 'Lynk — Connected Client Operating System',
+    home: 'Lynk — All your clients. All your work. One place.',
     dashboard: 'Overview — Lynk | Connected Client Experiences',
     clients: 'Clients — Lynk | Connected Client Experiences',
     tasks: 'Deliverables & Tasks — Lynk | Connected Client Experiences',
