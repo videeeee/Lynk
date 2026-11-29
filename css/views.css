@@ -697,6 +697,359 @@
     flex-wrap: wrap;
 }
 
+/* ==========================================
+   9B. HERO LANDING PAGE
+   ========================================== */
+.hero-section {
+    text-align: center;
+    max-width: 920px;
+    margin: 40px auto 56px auto;
+    padding: 0 16px;
+}
+
+.hero-eyebrow-wrapper {
+    margin-bottom: 22px;
+}
+
+.hero-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 18px;
+    border-radius: var(--radius-pill);
+    font-size: 0.84rem;
+    font-weight: 700;
+    color: var(--neon-cyan);
+    border: 1px solid rgba(0, 240, 255, 0.4);
+    box-shadow: 0 0 16px rgba(0, 240, 255, 0.2);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.hero-headline {
+    font-size: clamp(2.4rem, 5.2vw, 4.2rem);
+    font-weight: 900;
+    line-height: 1.12;
+    letter-spacing: -0.04em;
+    color: var(--color-ink);
+    margin-bottom: 22px;
+}
+
+.neon-gradient-text {
+    background: linear-gradient(135deg, var(--neon-cyan) 0%, #7000ff 50%, var(--neon-magenta) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 0 24px rgba(0, 240, 255, 0.4));
+}
+
+.hero-description {
+    font-size: clamp(1.05rem, 1.8vw, 1.25rem);
+    color: var(--color-muted);
+    line-height: 1.6;
+    max-width: 740px;
+    margin: 0 auto 36px auto;
+}
+
+.hero-cta-cluster {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    flex-wrap: wrap;
+    margin-bottom: 30px;
+}
+
+.btn-hero {
+    padding: 14px 30px;
+    font-size: 1.02rem;
+    font-weight: 700;
+    border-radius: var(--radius-pill);
+}
+
+.hero-trust-badges {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    font-size: 0.82rem;
+    color: var(--color-muted);
+}
+
+.trust-pill {
+    padding: 4px 12px;
+    border-radius: var(--radius-pill);
+    background: var(--item-bg);
+    border: 1px solid var(--item-border);
+}
+
+/* 2. Interactive Liquid Glass Showcase Deck */
+.hero-showcase-container {
+    max-width: 960px;
+    margin: 0 auto 80px auto;
+    padding: 0 12px;
+}
+
+.showcase-header-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 16px;
+    padding: 0 8px;
+}
+
+.showcase-label {
+    font-size: 0.86rem;
+    font-weight: 700;
+    color: var(--color-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.home-persona-tabs {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+
+.home-persona-tab {
+    padding: 8px 16px;
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--item-border);
+    background: var(--item-bg);
+    color: var(--color-muted);
+    font-weight: 700;
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: all var(--transition-fast);
+}
+
+.home-persona-tab:hover {
+    color: var(--color-ink);
+    border-color: rgba(0, 240, 255, 0.4);
+}
+
+.home-persona-tab.active {
+    background: var(--nav-active-bg);
+    color: var(--color-ink);
+    border-color: var(--neon-cyan);
+    box-shadow: 0 0 16px rgba(0, 240, 255, 0.25);
+}
+
+.hero-tablet-card {
+    padding: 36px 32px;
+    border-radius: 32px;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 32px 80px rgba(0, 0, 0, 0.5), inset 0 1px 2px rgba(255, 255, 255, 0.3);
+}
+
+.tablet-glass-rim {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, transparent, rgba(0, 240, 255, 0.8), rgba(255, 0, 127, 0.8), transparent);
+}
+
+.tablet-top-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-bottom: 24px;
+}
+
+.tablet-brand-group {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.tablet-persona-title {
+    font-size: 1.3rem;
+    font-weight: 800;
+    color: var(--color-ink);
+    margin-bottom: 2px;
+}
+
+.tablet-persona-desc {
+    font-size: 0.88rem;
+    color: var(--color-muted);
+}
+
+.tablet-metrics-cluster {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.tablet-deliverable-spotlight {
+    padding: 24px;
+    border-radius: 20px;
+    margin-bottom: 24px;
+    background: var(--modal-bg);
+}
+
+.spotlight-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 16px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--item-border);
+}
+
+.spotlight-client-meta {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.client-badge {
+    font-weight: 800;
+    font-size: 0.95rem;
+    color: var(--color-ink);
+}
+
+.deadline-badge {
+    font-size: 0.82rem;
+    color: var(--color-muted);
+}
+
+.spotlight-interactive-task {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.task-spotlight-title {
+    display: block;
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--color-ink);
+    margin-bottom: 2px;
+    transition: opacity 0.2s ease, text-decoration 0.2s ease;
+}
+
+.task-subhint {
+    font-size: 0.8rem;
+    color: var(--color-muted);
+}
+
+.tablet-bottom-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.tablet-hint {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.84rem;
+    font-weight: 700;
+    color: var(--neon-cyan);
+}
+
+/* 3. Bento Box Grid */
+.hero-bento-section {
+    max-width: 1000px;
+    margin: 0 auto 80px auto;
+    padding: 0 16px;
+}
+
+.bento-heading {
+    font-size: 2.2rem;
+    font-weight: 800;
+    margin-bottom: 8px;
+    color: var(--color-ink);
+}
+
+.bento-subheading {
+    font-size: 1.05rem;
+    color: var(--color-muted);
+    margin-bottom: 36px;
+}
+
+.bento-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.bento-card {
+    padding: 32px 28px;
+    border-radius: 24px;
+    transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.bento-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(0, 240, 255, 0.45);
+    box-shadow: 0 20px 48px rgba(0, 0, 0, 0.45), 0 0 24px rgba(0, 240, 255, 0.2);
+}
+
+.bento-icon-wrap {
+    margin-bottom: 16px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.bento-title {
+    font-size: 1.25rem;
+    font-weight: 800;
+    color: var(--color-ink);
+    margin-bottom: 10px;
+}
+
+.bento-desc {
+    font-size: 0.92rem;
+    color: var(--color-muted);
+    line-height: 1.6;
+}
+
+/* 4. Final CTA Banner */
+.hero-final-cta {
+    max-width: 960px;
+    margin: 0 auto 40px auto;
+    padding: 48px 36px;
+    border-radius: 32px;
+    text-align: center;
+}
+
+.final-cta-title {
+    font-size: 2.1rem;
+    font-weight: 800;
+    color: var(--color-ink);
+    margin-bottom: 10px;
+}
+
+.final-cta-subtitle {
+    color: var(--color-muted);
+    font-size: 1.05rem;
+    margin-bottom: 28px;
+    max-width: 580px;
+    margin-left: auto;
+    margin-right: auto;
+    line-height: 1.6;
+}
+
+.final-cta-actions {
+    display: flex;
+    gap: 14px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
 /* ==========================================================================
    10. MOBILE RESPONSIVENESS (Down to 375px screens)
    ========================================================================== */
@@ -1002,9 +1355,41 @@
     .data-table {
         min-width: 580px;
     }
+
+    .bento-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .hero-tablet-card {
+        padding: 24px 18px;
+    }
 }
 
 @media (max-width: 580px) {
+    .hero-headline {
+        font-size: 2.1rem;
+    }
+
+    .hero-cta-cluster {
+        flex-direction: column;
+        width: 100%;
+    }
+
+    .btn-hero {
+        width: 100%;
+    }
+
+    .tablet-top-row {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .home-persona-tabs {
+        width: 100%;
+        overflow-x: auto;
+        padding-bottom: 6px;
+        -webkit-overflow-scrolling: touch;
+    }
     .charts-container {
         grid-template-columns: 1fr;
         justify-items: center;

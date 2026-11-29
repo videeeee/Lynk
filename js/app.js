@@ -5,6 +5,7 @@
  */
 
 import { store } from './state.js';
+import { initHomeView, renderHome } from './views/home.js';
 import { renderDashboard } from './views/dashboard.js';
 import { initClientsView, renderClients } from './views/clients.js';
 import { initTasksView, renderTasks } from './views/tasks.js';
@@ -12,17 +13,21 @@ import { initDocumentsView, renderDocuments } from './views/documents.js';
 import { initSettingsView, renderSettings } from './views/settings.js';
 import { initClientFormModal } from './components/clientForm.js';
 import { initClientDrawer, updateDrawerIfOpen } from './components/clientDrawer.js';
+import { initAuthModal } from './components/authModal.js';
 import { initTheme } from './components/theme.js';
 import { initLiquidGlassEffects } from './components/glassTilt.js';
 import { initSoundSystem, sound } from './components/sound.js';
 import { initCaustics } from './components/caustics.js';
+import { icons } from './components/icons.js';
+import { showToast } from './components/toast.js';
 
 // Active View State & Page Titles
-let currentView = 'dashboard';
+let currentView = 'home';
 
-const VALID_VIEWS = ['dashboard', 'clients', 'tasks', 'documents', 'settings'];
+const VALID_VIEWS = ['home', 'dashboard', 'clients', 'tasks', 'documents', 'settings'];
 
 const PAGE_TITLES = {
+    home: 'Lynk — Connected Client Experiences | Apple-Grade Liquid Glass HUD',
     dashboard: 'Overview — Lynk | Connected Client Experiences',
     clients: 'Clients — Lynk | Connected Client Experiences',
     tasks: 'Deliverables & Tasks — Lynk | Connected Client Experiences',
@@ -85,7 +90,8 @@ function initRouter() {
     logoBtns.forEach(btn => {
         btn.addEventListener('click', () => {
             sound.playTap();
-            switchView('dashboard');
+            const user = store.getState().user;
+            switchView(user?.isLoggedIn ? 'dashboard' : 'home');
             closeMobileDrawer();
             window.scrollTo({ top: 0, behavior: 'smooth' });
         });
@@ -104,7 +110,8 @@ function initRouter() {
     if (initialHash) {
         handleRoute(initialHash);
     } else {
-        switchView('dashboard');
+        const user = store.getState().user;
+        switchView(user?.isLoggedIn ? 'dashboard' : 'home');
     }
 }
 
@@ -254,8 +261,57 @@ function updatePersonaPills(currentWorkspace) {
     });
 }
 
+function renderTopbarAuth(state) {
+    const container = document.getElementById('topbar-auth-container');
+    if (!container) return;
+
+    if (state.user?.isLoggedIn) {
+        const initial = (state.user.name || 'U').charAt(0).toUpperCase();
+        container.innerHTML = `
+            <div class="user-profile-pill glass" id="user-profile-pill" title="Workspace: ${escapeHtml(state.user.businessName || 'Active')}">
+                <span class="user-avatar-initial">${initial}</span>
+                <span class="user-profile-name">${escapeHtml(state.user.name)}</span>
+                <span class="user-biz-badge">${escapeHtml(state.user.businessName || 'Workspace')}</span>
+                <button type="button" class="btn-logout-mini" id="btn-user-logout" title="Sign out of account" aria-label="Sign out">
+                    ${icons.close}
+                </button>
+            </div>
+        `;
+
+        document.getElementById('btn-user-logout')?.addEventListener('click', (e) => {
+            e.stopPropagation();
+            store.logoutUser();
+            sound.playTap();
+            showToast('Signed out of workspace.', 'info');
+        });
+    } else {
+        container.innerHTML = `
+            <button type="button" class="btn btn-ghost btn-sm" data-action="open-signin" id="nav-signin-btn">Sign In</button>
+            <button type="button" class="btn btn-primary btn-sm" data-action="open-signup" id="nav-signup-btn">Get Started</button>
+        `;
+
+        container.querySelector('[data-action="open-signin"]')?.addEventListener('click', () => {
+            window.dispatchEvent(new CustomEvent('open-auth-modal', { detail: { mode: 'login' } }));
+        });
+        container.querySelector('[data-action="open-signup"]')?.addEventListener('click', () => {
+            window.dispatchEvent(new CustomEvent('open-auth-modal', { detail: { mode: 'onboarding' } }));
+        });
+    }
+}
+
+function escapeHtml(str) {
+    if (!str) return '';
+    return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+}
+
 // Master Render Function: called whenever state updates in store
 function renderApp(state) {
+    renderHome(state);
     renderDashboard(state);
     renderClients(state);
     renderTasks(state);
@@ -263,12 +319,13 @@ function renderApp(state) {
     renderSettings(state);
     updateDrawerIfOpen(state);
     updatePersonaPills(state.currentWorkspace);
+    renderTopbarAuth(state);
 
     // Update workspace badges
     const desktopBadge = document.getElementById('current-workspace-badge');
     const mobileBadge = document.getElementById('mobile-workspace-badge');
     const activeWorkspaceObj = state.workspaces[state.currentWorkspace];
-    const label = activeWorkspaceObj ? activeWorkspaceObj.label : state.currentWorkspace;
+    const label = state.user?.isLoggedIn && state.user.businessName ? state.user.businessName : (activeWorkspaceObj ? activeWorkspaceObj.label : state.currentWorkspace);
     if (desktopBadge) desktopBadge.textContent = label;
     if (mobileBadge) mobileBadge.textContent = label;
 
@@ -281,6 +338,8 @@ document.addEventListener('DOMContentLoaded', () => {
     initRouter();
     initMobileMenu();
     initCopyrightYear();
+    initHomeView();
+    initAuthModal();
     initClientsView();
     initTasksView();
     initDocumentsView();

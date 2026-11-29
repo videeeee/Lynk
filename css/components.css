@@ -1346,3 +1346,286 @@ textarea::placeholder {
 .footer-logo-btn:active {
     transform: scale(0.97);
 }
+
+/* ==========================================
+   12. ONBOARDING WIZARD & AUTH MODAL
+   ========================================== */
+.auth-modal {
+    max-width: 580px;
+}
+
+.auth-modal-content {
+    padding: 32px 28px;
+    background: var(--modal-bg);
+}
+
+.auth-form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-top: 12px;
+}
+
+.auth-actions-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+/* Step Wizard Progress Indicator */
+.step-progress-indicator {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 24px;
+}
+
+.step-dot {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.8rem;
+    font-weight: 800;
+    background: var(--item-bg);
+    border: 1px solid var(--item-border);
+    color: var(--color-muted);
+    transition: all 0.3s ease;
+}
+
+.step-dot.active {
+    background: var(--neon-cyan);
+    color: #05070c;
+    border-color: var(--neon-cyan);
+    box-shadow: 0 0 14px var(--neon-cyan);
+}
+
+.step-dot.completed {
+    background: var(--neon-emerald);
+    color: #05070c;
+    border-color: var(--neon-emerald);
+    box-shadow: 0 0 12px var(--neon-emerald);
+}
+
+.step-line {
+    width: 40px;
+    height: 2px;
+    background: var(--item-border);
+    border-radius: 2px;
+    transition: background-color 0.3s ease;
+}
+
+.step-line.active {
+    background: var(--neon-emerald);
+    box-shadow: 0 0 8px var(--neon-emerald);
+}
+
+/* Business Type Selector Grid */
+.business-type-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.business-choice-card {
+    position: relative;
+    padding: 16px 14px;
+    border-radius: 16px;
+    border: 1px solid var(--item-border);
+    background: var(--item-bg);
+    cursor: pointer;
+    transition: all 0.22s ease;
+    user-select: none;
+    display: flex;
+    flex-direction: column;
+}
+
+.business-choice-card input[type="radio"] {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.business-choice-card:hover {
+    border-color: rgba(0, 240, 255, 0.4);
+    transform: translateY(-2px);
+    background: rgba(255, 255, 255, 0.08);
+}
+
+.business-choice-card.selected {
+    border-color: var(--neon-cyan);
+    background: rgba(0, 240, 255, 0.10);
+    box-shadow: 0 0 20px rgba(0, 240, 255, 0.2);
+}
+
+.biz-title {
+    display: block;
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--color-ink);
+    margin-bottom: 4px;
+}
+
+.biz-desc {
+    display: block;
+    font-size: 0.8rem;
+    color: var(--color-muted);
+    line-height: 1.4;
+}
+
+/* Tracking Goals Checkbox Grid */
+.tracking-goals-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 16px;
+}
+
+.tracking-goal-card {
+    position: relative;
+    padding: 14px 12px;
+    border-radius: 14px;
+    border: 1px solid var(--item-border);
+    background: var(--item-bg);
+    cursor: pointer;
+    transition: all 0.2s ease;
+    user-select: none;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+}
+
+.tracking-goal-card input[type="checkbox"] {
+    margin-top: 3px;
+    accent-color: var(--neon-cyan);
+    cursor: pointer;
+}
+
+.tracking-goal-card:hover {
+    border-color: rgba(0, 240, 255, 0.35);
+}
+
+.tracking-goal-card.selected {
+    border-color: var(--neon-cyan);
+    background: rgba(0, 240, 255, 0.08);
+}
+
+.goal-title {
+    display: block;
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: var(--color-ink);
+    margin-bottom: 2px;
+}
+
+.goal-desc {
+    display: block;
+    font-size: 0.76rem;
+    color: var(--color-muted);
+    line-height: 1.35;
+}
+
+.auth-modal-footer {
+    margin-top: 20px;
+    padding-top: 16px;
+    border-top: 1px solid var(--item-border);
+    text-align: center;
+}
+
+.btn-link-switch {
+    background: transparent;
+    border: none;
+    color: var(--neon-cyan);
+    font-size: 0.88rem;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    transition: color 0.2s ease;
+}
+
+.btn-link-switch:hover {
+    color: #ffffff;
+    text-shadow: 0 0 8px var(--neon-cyan);
+}
+
+/* User Account Profile Pill in Topbar */
+.topbar-auth-container {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.user-profile-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 4px 12px 4px 4px;
+    border-radius: var(--radius-pill);
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    box-shadow: var(--shadow-glass), var(--glass-specular);
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--color-ink);
+    user-select: none;
+}
+
+.user-avatar-initial {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--neon-cyan) 0%, #7000ff 100%);
+    color: #ffffff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.75rem;
+    font-weight: 900;
+    box-shadow: 0 0 8px rgba(0, 240, 255, 0.4);
+}
+
+.user-profile-name {
+    color: var(--color-ink);
+}
+
+.user-biz-badge {
+    font-size: 0.72rem;
+    font-weight: 600;
+    padding: 2px 7px;
+    border-radius: var(--radius-pill);
+    background: var(--item-bg);
+    color: var(--color-muted);
+    border: 1px solid var(--item-border);
+}
+
+.btn-logout-mini {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    border: none;
+    background: transparent;
+    color: var(--color-muted);
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color var(--transition-fast), color var(--transition-fast);
+}
+
+.btn-logout-mini:hover {
+    background: rgba(255, 0, 127, 0.15);
+    color: var(--neon-magenta);
+}
+
+@media (max-width: 580px) {
+    .business-type-grid,
+    .tracking-goals-grid {
+        grid-template-columns: 1fr;
+    }
+}

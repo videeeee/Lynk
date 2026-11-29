@@ -139,7 +139,15 @@ class StateStore {
                     workspaces: parsed.workspaces || DEFAULT_WORKSPACES,
                     clients: parsed.clients || INITIAL_CLIENTS,
                     tasks: parsed.tasks || INITIAL_TASKS,
-                    documents: parsed.documents || INITIAL_DOCUMENTS
+                    documents: parsed.documents || INITIAL_DOCUMENTS,
+                    user: parsed.user || {
+                        isLoggedIn: false,
+                        name: '',
+                        email: '',
+                        businessName: '',
+                        businessType: 'freelancer',
+                        trackingGoals: []
+                    }
                 };
                 return;
             }
@@ -153,7 +161,15 @@ class StateStore {
             workspaces: JSON.parse(JSON.stringify(DEFAULT_WORKSPACES)),
             clients: JSON.parse(JSON.stringify(INITIAL_CLIENTS)),
             tasks: JSON.parse(JSON.stringify(INITIAL_TASKS)),
-            documents: JSON.parse(JSON.stringify(INITIAL_DOCUMENTS))
+            documents: JSON.parse(JSON.stringify(INITIAL_DOCUMENTS)),
+            user: {
+                isLoggedIn: false,
+                name: '',
+                email: '',
+                businessName: '',
+                businessType: 'freelancer',
+                trackingGoals: []
+            }
         };
         this.save();
     }
@@ -270,6 +286,28 @@ class StateStore {
 
     deleteDocument(id) {
         this.state.documents = this.state.documents.filter(d => d.id !== id);
+        this.notify();
+    }
+
+    // --- Actions: User Authentication & Onboarding ---
+    setUser(userData) {
+        this.state.user = {
+            ...this.state.user,
+            ...userData,
+            isLoggedIn: true
+        };
+        this.notify();
+    }
+
+    logoutUser() {
+        this.state.user = {
+            isLoggedIn: false,
+            name: '',
+            email: '',
+            businessName: '',
+            businessType: 'freelancer',
+            trackingGoals: []
+        };
         this.notify();
     }
 

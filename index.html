@@ -63,7 +63,13 @@
 
             <!-- Pill-style navigation links -->
             <nav class="nav-menu" aria-label="Workspace views">
-                <button type="button" class="nav-item active" data-view="dashboard" aria-current="page">
+                <button type="button" class="nav-item active" data-view="home" aria-current="page">
+                    <span class="nav-icon" aria-hidden="true">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+                    </span>
+                    <span>Home</span>
+                </button>
+                <button type="button" class="nav-item" data-view="dashboard">
                     <span class="nav-icon" aria-hidden="true">
                         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/></svg>
                     </span>
@@ -124,6 +130,12 @@
                 </div>
 
                 <div class="topbar-actions">
+                    <!-- User Account / Profile Controls (Populated dynamically) -->
+                    <div id="topbar-auth-container" class="topbar-auth-container">
+                        <button type="button" class="btn btn-ghost" data-action="open-signin" id="nav-signin-btn">Sign In</button>
+                        <button type="button" class="btn btn-primary" data-action="open-signup" id="nav-signup-btn">Get Started</button>
+                    </div>
+
                     <!-- Sound FX Synthesizer Toggle -->
                     <button type="button" class="sound-pill active" id="sound-toggle-btn" aria-label="Toggle sound effects" title="Toggle glass audio effects">
                         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="sound-icon"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
@@ -151,9 +163,184 @@
             <main id="main-content" tabindex="-1">
 
                 <!-- --------------------------------------- -->
+                <!-- VIEW 0: HERO LANDING PAGE               -->
+                <!-- --------------------------------------- -->
+                <section class="view active-view" id="view-home" aria-labelledby="hero-title">
+                    
+                    <!-- 1. Hero Main Banner -->
+                    <div class="hero-section">
+                        <div class="hero-eyebrow-wrapper">
+                            <span class="hero-eyebrow glass">
+                                <span class="pulse-dot"></span> Next-Gen Connected Client Operating System
+                            </span>
+                        </div>
+
+                        <h1 id="hero-title" class="hero-headline">
+                            Connected Client Experiences with <span class="neon-gradient-text">Apple-Grade Liquid Glass</span>
+                        </h1>
+
+                        <p class="hero-description">
+                            The tactile command center for agencies, software studios, and independent consultants. Orchestrate deliverables, milestones, and dynamic schemas with real-time specular physics and Web Audio feedback.
+                        </p>
+
+                        <div class="hero-cta-cluster">
+                            <button type="button" class="btn btn-primary btn-hero" id="hero-primary-cta-btn">
+                                <span id="hero-primary-cta-text">Start Free Workspace</span>
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" x2="19" y1="12" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                            </button>
+                            <button type="button" class="btn btn-secondary btn-hero" data-action="open-demo-dashboard">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                                Explore Live Demo
+                            </button>
+                            <button type="button" class="btn btn-ghost btn-hero" data-action="open-signin">
+                                Sign In
+                            </button>
+                        </div>
+
+                        <div class="hero-trust-badges">
+                            <span class="trust-pill">⚡ Zero Build Steps</span>
+                            <span class="trust-pill">🛡️ 100% Client-Side Privacy</span>
+                            <span class="trust-pill">🎨 4 Tailored Business Personas</span>
+                            <span class="trust-pill">🔊 Web Audio Synthesis</span>
+                        </div>
+                    </div>
+
+                    <!-- 2. Interactive Liquid Glass Showcase Deck -->
+                    <div class="hero-showcase-container">
+                        <div class="showcase-header-bar">
+                            <span class="showcase-label">Select Business Industry:</span>
+                            <div class="home-persona-tabs" role="tablist" aria-label="Business persona interactive switcher">
+                                <button type="button" class="home-persona-tab active" data-persona-key="designer" role="tab">Design Studio</button>
+                                <button type="button" class="home-persona-tab" data-persona-key="developer" role="tab">Engineering Agency</button>
+                                <button type="button" class="home-persona-tab" data-persona-key="freelancer" role="tab">Consultant</button>
+                                <button type="button" class="home-persona-tab" data-persona-key="enterprise" role="tab">Enterprise</button>
+                            </div>
+                        </div>
+
+                        <!-- Live Tilt-reactive Glass Tablet Preview Card -->
+                        <div class="hero-tablet-card glass">
+                            <div class="tablet-glass-rim"></div>
+                            
+                            <div class="tablet-top-row">
+                                <div class="tablet-brand-group">
+                                    <span class="logo-mark" aria-hidden="true">
+                                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></svg>
+                                    </span>
+                                    <div>
+                                        <h3 class="tablet-persona-title" id="hero-preview-persona-title">Design & Creative Studios</h3>
+                                        <p class="tablet-persona-desc" id="hero-preview-persona-desc">Track Figma canvas versions, client approval rounds & visual asset kits.</p>
+                                    </div>
+                                </div>
+
+                                <div class="tablet-metrics-cluster">
+                                    <span class="stat-pill-indicator stat-cyan" id="hero-preview-stat1">8 Design Rounds</span>
+                                    <span class="stat-pill-indicator stat-emerald" id="hero-preview-stat2">100% Figma Synced</span>
+                                </div>
+                            </div>
+
+                            <!-- Spotlight Deliverable Row with Clickable Demo Checkbox -->
+                            <div class="tablet-deliverable-spotlight panel">
+                                <div class="spotlight-header">
+                                    <div class="spotlight-client-meta">
+                                        <span class="client-badge" id="hero-preview-client">Luminary Studio</span>
+                                        <span class="deadline-badge" id="hero-preview-deadline">Deadline: Oct 28, 2026</span>
+                                    </div>
+                                    <span class="badge badge-completed" id="hero-preview-status">Delivered</span>
+                                </div>
+
+                                <div class="spotlight-interactive-task">
+                                    <button type="button" class="task-cycle-btn is-done" id="hero-demo-check-btn" title="Click to test milestone celebration!" aria-label="Toggle demo task completion">
+                                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                                    </button>
+                                    <div class="task-info">
+                                        <span class="task-spotlight-title" id="hero-preview-deliverable-title">Hero 3D Spline & Design System v2</span>
+                                        <span class="task-subhint">Click the glowing circle to experience the celebratory chime!</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="tablet-bottom-row">
+                                <div class="tablet-hint">
+                                    <span class="pulse-dot"></span> Live Interactive Liquid HUD
+                                </div>
+                                <button type="button" class="btn btn-sm btn-secondary" data-action="open-signup">
+                                    Setup Tracking for This Business &rarr;
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 3. Feature Bento Grid: What Lynk Does -->
+                    <div class="hero-bento-section">
+                        <div class="section-title-wrap text-center">
+                            <h2 class="bento-heading">Engineered for High-Touch Client Relationships</h2>
+                            <p class="bento-subheading">Everything you need to orchestrate accounts, deliverables, and custom workflows.</p>
+                        </div>
+
+                        <div class="bento-grid">
+                            <article class="bento-card glass">
+                                <div class="bento-icon-wrap" style="color: var(--neon-cyan);">
+                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>
+                                </div>
+                                <h3 class="bento-title">Dynamic Custom Schemas</h3>
+                                <p class="bento-desc">
+                                    No two client relationships are identical. Lynk allows you to dynamically build, reorder, and persist custom fields tailored to your business — from Figma links and revision rounds to staging URLs and SLA renewals.
+                                </p>
+                            </article>
+
+                            <article class="bento-card glass">
+                                <div class="bento-icon-wrap" style="color: var(--neon-magenta);">
+                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></svg>
+                                </div>
+                                <h3 class="bento-title">Apple-Grade Liquid Glass HUD</h3>
+                                <p class="bento-desc">
+                                    Engineered with true physical specular rim lighting, cursor-tracking liquid spotlight sheens, tactile 3D capsule physics, and real-time Web Audio API harmonic sound synthesizers.
+                                </p>
+                            </article>
+
+                            <article class="bento-card glass">
+                                <div class="bento-icon-wrap" style="color: var(--neon-emerald);">
+                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                                </div>
+                                <h3 class="bento-title">Client 360° Inspector</h3>
+                                <p class="bento-desc">
+                                    Instant off-canvas slide-over inspector for any client. Review deliverables, cycle milestone statuses, access linked Figma/GitHub assets, and click-to-email or click-to-call in one tap.
+                                </p>
+                            </article>
+
+                            <article class="bento-card glass">
+                                <div class="bento-icon-wrap" style="color: var(--neon-amber);">
+                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
+                                </div>
+                                <h3 class="bento-title">Pure Sovereignty & Backups</h3>
+                                <p class="bento-desc">
+                                    Built with pure modern Vanilla HTML, CSS, and ES Modules. 100% offline-ready with zero database latency, one-click CSV client export, and complete encrypted JSON snapshot portability.
+                                </p>
+                            </article>
+                        </div>
+                    </div>
+
+                    <!-- 4. Final CTA Section -->
+                    <div class="hero-final-cta glass">
+                        <div class="final-cta-content">
+                            <h2 class="final-cta-title">Ready to Elevate Your Client Experience?</h2>
+                            <p class="final-cta-subtitle">Configure your business tracking in 30 seconds and experience the future of deliverable management.</p>
+                            <div class="final-cta-actions">
+                                <button type="button" class="btn btn-primary btn-lg" data-action="open-signup">
+                                    Create Free Workspace &rarr;
+                                </button>
+                                <button type="button" class="btn btn-secondary btn-lg" data-action="open-demo-dashboard">
+                                    Launch Sample Demo
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- --------------------------------------- -->
                 <!-- VIEW 1: DASHBOARD                      -->
                 <!-- --------------------------------------- -->
-                <section class="view active-view" id="view-dashboard" aria-labelledby="heading-dashboard">
+                <section class="view" id="view-dashboard" aria-labelledby="heading-dashboard" hidden>
                     <div class="view-header">
                         <div>
                             <h2 id="heading-dashboard" class="view-title">Overview</h2>
@@ -772,7 +959,13 @@
         </div>
 
         <nav class="mobile-nav-menu" aria-label="Mobile workspace views">
-            <button type="button" class="nav-item active" data-view="dashboard" aria-current="page">
+            <button type="button" class="nav-item active" data-view="home" aria-current="page">
+                <span class="nav-icon" aria-hidden="true">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+                </span>
+                <span>Home</span>
+            </button>
+            <button type="button" class="nav-item" data-view="dashboard">
                 <span class="nav-icon" aria-hidden="true">
                     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/></svg>
                 </span>
@@ -811,6 +1004,33 @@
 
     <!-- Mobile Drawer Backdrop Overlay -->
     <div class="mobile-nav-backdrop" id="mobile-nav-backdrop" aria-hidden="true"></div>
+
+    <!-- ========================================== -->
+    <!-- MODAL: DYNAMIC ACCOUNT & ONBOARDING WIZARD -->
+    <!-- ========================================== -->
+    <dialog class="modal-dialog auth-modal" id="auth-modal" aria-labelledby="auth-modal-title">
+        <div class="modal-content auth-modal-content">
+            <div class="modal-header">
+                <div>
+                    <h3 id="auth-modal-title">Initialize Your Workspace</h3>
+                    <p id="auth-modal-subtitle" class="text-muted" style="font-size: 0.85rem; margin-top: 2px;">Step 1 of 3 — Tailor Lynk to your business</p>
+                </div>
+                <button type="button" class="modal-close-btn" id="auth-modal-close" aria-label="Close modal">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+                </button>
+            </div>
+
+            <div id="auth-modal-body" class="auth-modal-body">
+                <!-- Dynamic wizard steps or login form injected here by authModal.js -->
+            </div>
+
+            <div class="auth-modal-footer">
+                <button type="button" class="btn-link-switch" id="auth-switch-mode-btn">
+                    Already have an account? Sign In
+                </button>
+            </div>
+        </div>
+    </dialog>
 
     <!-- Floating Liquid Glass Toast Container -->
     <div id="toast-container" class="toast-container" aria-live="polite"></div>
