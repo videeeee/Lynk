@@ -18,8 +18,6 @@ import { initTheme } from './components/theme.js';
 import { initLiquidGlassEffects } from './components/glassTilt.js';
 import { initSoundSystem, sound } from './components/sound.js';
 import { initCaustics } from './components/caustics.js';
-import { initLiquidFluidCanvas } from './components/liquidFluid.js';
-import { initScrollExperience } from './components/scrollExperience.js';
 import { icons } from './components/icons.js';
 import { showToast } from './components/toast.js';
 
@@ -29,7 +27,7 @@ let currentView = 'home';
 const VALID_VIEWS = ['home', 'dashboard', 'clients', 'tasks', 'documents', 'settings'];
 
 const PAGE_TITLES = {
-    home: 'Lynk — Connected Client Experiences | Apple-Grade Liquid Glass HUD',
+    home: 'Lynk — Connected Client Operating System',
     dashboard: 'Overview — Lynk | Connected Client Experiences',
     clients: 'Clients — Lynk | Connected Client Experiences',
     tasks: 'Deliverables & Tasks — Lynk | Connected Client Experiences',
@@ -128,6 +126,9 @@ function handleRoute(hash) {
 export function switchView(viewName) {
     const target = VALID_VIEWS.includes(viewName) ? viewName : '404';
     currentView = target;
+
+    // Toggle contextual layout mode (marketing vs CRM workspace)
+    document.body.classList.toggle('layout-marketing', target === 'home');
 
     // 1. Update Navigation Pill active state
     document.querySelectorAll('.nav-item').forEach(btn => {
@@ -352,8 +353,6 @@ document.addEventListener('DOMContentLoaded', () => {
     initLiquidGlassEffects();
     initSoundSystem();
     initCaustics();
-    initLiquidFluidCanvas();
-    initScrollExperience();
     initSoundToggle();
     initPersonaSwitcher();
 

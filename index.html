@@ -41,22 +41,19 @@
     <link rel="stylesheet" href="css/base.css">
     <link rel="stylesheet" href="css/components.css">
     <link rel="stylesheet" href="css/views.css">
+    <link rel="stylesheet" href="css/homepage.css">
+
+    <!-- Vendor Libraries (Local Copies: Offline Ready / Zero Build) -->
+    <script src="js/vendor/gsap.min.js"></script>
+    <script src="js/vendor/ScrollTrigger.min.js"></script>
+    <script src="js/vendor/lenis.min.js"></script>
 </head>
 
 <body>
-    <!-- Global Scroll Progress Bar -->
-    <div id="global-scroll-progress" class="global-scroll-progress" aria-hidden="true"></div>
-
-    <!-- Organic Iridescent Liquid Fluid Background Canvas -->
-    <canvas id="liquid-fluid-canvas" class="liquid-fluid-canvas" aria-hidden="true"></canvas>
-
-    <!-- Floating Scroll Stage Progress Rail -->
-    <nav id="scroll-stage-indicators" class="scroll-stage-indicators" aria-label="Page navigation stages"></nav>
-
     <!-- Skip to main content link for keyboard & screen-reader navigation -->
     <a href="#main-content" class="skip-link visually-hidden-focusable">Skip to main content</a>
 
-    <!-- APP SHELL: 2-column layout (Sidebar + Content) -->
+    <!-- APP SHELL: 2-column layout in workspace mode; full-bleed in marketing mode -->
     <div class="app" id="app">
 
         <!-- ========================================== -->
@@ -172,432 +169,618 @@
             <main id="main-content" tabindex="-1">
 
                 <!-- --------------------------------------- -->
-                <!-- VIEW 0: HERO LANDING PAGE               -->
+                <!-- VIEW 0: HERO MARKETING HOME            -->
+                <!-- Narrative: Scattered → Connected → Organized -->
                 <!-- --------------------------------------- -->
                 <section class="view active-view" id="view-home" aria-labelledby="hero-title">
                     
+                    <!-- Ambient Architectural Blueprint Grid -->
+                    <div class="marketing-grid-bg" aria-hidden="true"></div>
+
+                    <!-- Top Editorial Marketing Header -->
+                    <header class="marketing-header" role="banner">
+                        <button type="button" class="marketing-header-brand" data-action="open-demo-dashboard" title="Lynk — Client Management Workspace">
+                            <span class="brand-mark" aria-hidden="true">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></svg>
+                            </span>
+                            <span class="brand-name">Lynk</span>
+                            <span class="brand-tagline">Client OS</span>
+                        </button>
+
+                        <nav class="marketing-nav-links" aria-label="Marketing Page Navigation">
+                            <a href="#mkt-hero" class="marketing-nav-link"><span class="mono-idx">01</span>Entropy</a>
+                            <a href="#mkt-gravity" class="marketing-nav-link"><span class="mono-idx">02</span>Overhead</a>
+                            <a href="#mkt-convergence" class="marketing-nav-link"><span class="mono-idx">03</span>Convergence</a>
+                            <a href="#mkt-workspace" class="marketing-nav-link"><span class="mono-idx">04</span>Workspace</a>
+                            <a href="#mkt-gateway" class="marketing-nav-link"><span class="mono-idx">05</span>Initialize</a>
+                        </nav>
+
+                        <div class="marketing-header-actions">
+                            <button type="button" class="btn-marketing-signin" data-action="open-signin">Sign In</button>
+                            <button type="button" class="btn-marketing-primary" data-action="open-demo-dashboard">
+                                <span>Enter Workspace</span>
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" x2="19" y1="12" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                            </button>
+                        </div>
+                    </header>
+
                     <!-- ======================================================== -->
-                    <!-- STAGE 01: HERO MONOLITH & 3D FLOATING PRISMATIC ARTIFACTS -->
+                    <!-- ACT I: SCATTERED (HERO SECTION & 3D ARTIFACT PARALLAX)    -->
                     <!-- ======================================================== -->
-                    <div class="scroll-stage-block" id="stage-hero" data-scroll-stage data-stage-label="01 / MONOLITH">
-                        <!-- Floating 3D Prismatic Glass Artifacts (Mouse Parallax) -->
-                        <div class="prismatic-artifacts-stage" aria-hidden="true">
-                            <div class="prismatic-artifact artifact-1" data-depth="0.38" title="Liquid Glass Folder">
-                                <svg width="100" height="100" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" class="prismatic-svg">
-                                    <defs>
-                                        <linearGradient id="pFolderRimH" x1="0" y1="0" x2="100" y2="100" gradientUnits="userSpaceOnUse">
-                                            <stop offset="0%" stop-color="#00f0ff"/>
-                                            <stop offset="35%" stop-color="#ff007f"/>
-                                            <stop offset="70%" stop-color="#7000ff"/>
-                                            <stop offset="100%" stop-color="#00ffa3"/>
-                                        </linearGradient>
-                                        <linearGradient id="pFolderFacetH" x1="20" y1="20" x2="80" y2="90" gradientUnits="userSpaceOnUse">
-                                            <stop offset="0%" stop-color="#002447" stop-opacity="0.8"/>
-                                            <stop offset="50%" stop-color="#ff007f" stop-opacity="0.5"/>
-                                            <stop offset="100%" stop-color="#00f0ff" stop-opacity="0.7"/>
-                                        </linearGradient>
-                                    </defs>
-                                    <path d="M15 32C15 28.6863 17.6863 26 21 26H38L47 34H79C82.3137 34 85 36.6863 85 40V72C85 75.3137 82.3137 78 79 78H21C17.6863 78 15 75.3137 15 72V32Z" fill="url(#pFolderFacetH)" stroke="url(#pFolderRimH)" stroke-width="2.5"/>
-                                    <path d="M12 44L28 82H88L76 44H12Z" fill="url(#pFolderFacetH)" fill-opacity="0.85" stroke="#ffffff" stroke-width="2"/>
-                                    <path d="M22 40L34 76H80L70 40H22Z" fill="url(#pFolderRimH)" fill-opacity="0.3" stroke="#00f0ff" stroke-width="1.5"/>
-                                </svg>
+                    <div class="mkt-section mkt-hero-stage" id="mkt-hero">
+                        
+                        <!-- Floating 3D Communication Artifacts (Controlled, Realistic, Non-generic) -->
+                        <div class="mkt-artifacts-container" aria-hidden="true" id="hero-artifacts-container">
+                            
+                            <!-- Artifact 1: WhatsApp Voice Note & Message -->
+                            <div class="comm-artifact artifact-whatsapp" data-depth="0.45" id="artifact-wa">
+                                <div class="wa-header">
+                                    <div class="wa-avatar">S</div>
+                                    <div>
+                                        <div class="wa-sender">Sarah Jenkins</div>
+                                        <div style="font-size:0.7rem; color:var(--color-muted);">ACME Corp • Lead Design</div>
+                                    </div>
+                                    <span class="wa-channel-pill">WhatsApp</span>
+                                </div>
+                                <div class="wa-message-bubble">
+                                    "Can we swap the hero typography before tomorrow's 9:00 AM board review?"
+                                </div>
+                                <div class="wa-voice-waveform">
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                                    <div class="waveform-bars">
+                                        <span class="waveform-bar" style="height:8px;"></span>
+                                        <span class="waveform-bar" style="height:14px;"></span>
+                                        <span class="waveform-bar" style="height:10px;"></span>
+                                        <span class="waveform-bar" style="height:16px;"></span>
+                                        <span class="waveform-bar" style="height:6px;"></span>
+                                        <span class="waveform-bar" style="height:12px;"></span>
+                                        <span class="waveform-bar" style="height:15px;"></span>
+                                        <span class="waveform-bar" style="height:8px;"></span>
+                                    </div>
+                                    <span>0:42 • 11:24 PM</span>
+                                </div>
                             </div>
 
-                            <div class="prismatic-artifact artifact-2" data-depth="-0.42" title="Liquid Glass Studio Portal">
-                                <svg width="100" height="100" viewBox="0 0 90 90" fill="none" xmlns="http://www.w3.org/2000/svg" class="prismatic-svg">
-                                    <defs>
-                                        <linearGradient id="pHouseRoofH" x1="10" y1="10" x2="80" y2="80" gradientUnits="userSpaceOnUse">
-                                            <stop offset="0%" stop-color="#00f0ff"/>
-                                            <stop offset="40%" stop-color="#ff007f"/>
-                                            <stop offset="100%" stop-color="#ff9900"/>
-                                        </linearGradient>
-                                        <linearGradient id="pHouseBaseH" x1="20" y1="40" x2="70" y2="80" gradientUnits="userSpaceOnUse">
-                                            <stop offset="0%" stop-color="#002447" stop-opacity="0.6"/>
-                                            <stop offset="50%" stop-color="#00f0ff" stop-opacity="0.4"/>
-                                            <stop offset="100%" stop-color="#ff007f" stop-opacity="0.7"/>
-                                        </linearGradient>
-                                    </defs>
-                                    <path d="M60 22L68 18V36L60 38V22Z" fill="#ff007f" fill-opacity="0.6" stroke="#ffffff" stroke-width="1.5"/>
-                                    <path d="M45 12L76 34L45 52L14 34L45 12Z" fill="url(#pHouseRoofH)" fill-opacity="0.5" stroke="#ffffff" stroke-width="2.5"/>
-                                    <path d="M14 34L45 52V80L14 62V34Z" fill="url(#pHouseBaseH)" fill-opacity="0.65" stroke="#00f0ff" stroke-width="2"/>
-                                    <path d="M45 52L76 34V62L45 80V52Z" fill="url(#pHouseRoofH)" fill-opacity="0.75" stroke="#ff007f" stroke-width="2"/>
-                                    <path d="M40 60L50 54V76L40 80V60Z" fill="#00f0ff" fill-opacity="0.9" stroke="#ffffff" stroke-width="1.5"/>
-                                </svg>
+                            <!-- Artifact 2: Instagram Direct Message -->
+                            <div class="comm-artifact artifact-instagram" data-depth="-0.5" id="artifact-ig">
+                                <div class="wa-header">
+                                    <div class="ig-avatar">
+                                        <div class="ig-avatar-inner">M</div>
+                                    </div>
+                                    <div>
+                                        <div class="wa-sender">@marcus.studio</div>
+                                        <div style="font-size:0.7rem; color:var(--color-muted);">Creative Director</div>
+                                    </div>
+                                    <span class="ig-channel-pill">Instagram DM</span>
+                                </div>
+                                <div style="font-size:0.84rem; color:var(--color-ink); margin-bottom:6px;">
+                                    "Uploaded the raw 3D Spline assets to the shared Drive folder. Check node 04!"
+                                </div>
+                                <div style="font-size:0.72rem; color:var(--color-muted); display:flex; justify-content:space-between;">
+                                    <span>Sent via Direct</span>
+                                    <span>Yesterday</span>
+                                </div>
                             </div>
 
-                            <div class="prismatic-artifact artifact-3" data-depth="0.52" title="Liquid Glass Acoustic Gears">
-                                <svg width="95" height="95" viewBox="0 0 90 90" fill="none" xmlns="http://www.w3.org/2000/svg" class="prismatic-svg">
-                                    <defs>
-                                        <linearGradient id="pGearH" x1="0" y1="0" x2="90" y2="90" gradientUnits="userSpaceOnUse">
-                                            <stop offset="0%" stop-color="#ff007f"/>
-                                            <stop offset="45%" stop-color="#ff9900"/>
-                                            <stop offset="100%" stop-color="#00f0ff"/>
-                                        </linearGradient>
-                                    </defs>
-                                    <path d="M45 20C47 20 48 22 49 24L53 23C55 22 57 23 58 25L61 28C63 29 63 32 62 33L65 37C66 38 68 39 68 41V47C68 49 66 50 65 51L62 55C63 56 63 59 61 60L58 63C57 65 55 66 53 65L49 64C48 66 47 68 45 68H41C39 68 38 66 37 64L33 65C31 66 29 65 28 63L25 60C23 59 23 56 24 55L21 51C20 50 18 49 18 47V41C18 39 20 38 21 37L24 33C23 32 23 29 25 28L28 25C29 23 31 22 33 23L37 24C38 22 39 20 41 20H45Z" fill="url(#pGearH)" fill-opacity="0.5" stroke="#ffffff" stroke-width="2.5"/>
-                                    <circle cx="43" cy="44" r="10" fill="#060911" stroke="#00f0ff" stroke-width="2"/>
-                                    <circle cx="66" cy="64" r="14" fill="url(#pGearH)" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"/>
-                                    <circle cx="66" cy="64" r="4" fill="#ffffff"/>
-                                </svg>
+                            <!-- Artifact 3: PDF Invoice / Milestone Retainer -->
+                            <div class="comm-artifact artifact-pdf" data-depth="0.6" id="artifact-pdf">
+                                <div style="display:flex; align-items:center; gap:10px; margin-bottom:8px;">
+                                    <div class="pdf-icon-badge">PDF</div>
+                                    <div>
+                                        <div style="font-weight:700; font-size:0.86rem; color:var(--color-ink);">Invoice #LYNK-8492</div>
+                                        <div style="font-size:0.72rem; color:var(--color-muted);">Milestone II Retainer</div>
+                                    </div>
+                                </div>
+                                <div class="pdf-amount">$8,500.00</div>
+                                <div style="display:flex; justify-content:space-between; align-items:center; font-size:0.75rem;">
+                                    <span style="color:#f59e0b; font-weight:600;">● Awaiting Client Signoff</span>
+                                    <span style="color:var(--color-muted);">Net 15</span>
+                                </div>
                             </div>
 
-                            <div class="prismatic-artifact artifact-4" data-depth="-0.34" title="Liquid Glass Sovereign Cloud">
-                                <svg width="95" height="95" viewBox="0 0 90 90" fill="none" xmlns="http://www.w3.org/2000/svg" class="prismatic-svg">
-                                    <defs>
-                                        <linearGradient id="pCloudH" x1="10" y1="20" x2="80" y2="70" gradientUnits="userSpaceOnUse">
-                                            <stop offset="0%" stop-color="#00f0ff" stop-opacity="0.9"/>
-                                            <stop offset="50%" stop-color="#7000ff" stop-opacity="0.75"/>
-                                            <stop offset="100%" stop-color="#00ffa3" stop-opacity="0.9"/>
-                                        </linearGradient>
-                                    </defs>
-                                    <path d="M68 56C73.52 56 78 51.52 78 46C78 40.78 74 36.5 68.86 36.06C67.6 26.96 59.88 20 50.5 20C42.84 20 36.26 24.6 33.4 31.24C31.7 30.44 29.8 30 27.8 30C20.74 30 15 35.74 15 42.8C15 43.8 15.12 44.78 15.34 45.72C12.22 47.78 10 51.18 10 55.2C10 61.16 14.84 66 20.8 66H66C72.62 66 78 60.62 78 54" fill="url(#pCloudH)" fill-opacity="0.5" stroke="#ffffff" stroke-width="2.5"/>
-                                    <path d="M36 50L44 58L62 40" stroke="#00ffa3" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
-                                    <path d="M36 50L44 58L62 40" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                                </svg>
+                            <!-- Artifact 4: Figma Deliverable Status Tag -->
+                            <div class="comm-artifact artifact-figma" data-depth="-0.4" id="artifact-figma">
+                                <div style="display:flex; align-items:center; gap:10px; margin-bottom:8px;">
+                                    <div class="figma-chip-icon">
+                                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 5.5A3.5 3.5 0 0 1 8.5 2H12v7H8.5A3.5 3.5 0 0 1 5 5.5z"/><path d="M12 2h3.5a3.5 3.5 0 1 1 0 7H12V2z"/><path d="M12 12.5a3.5 3.5 0 1 1 7 0 3.5 3.5 0 1 1-7 0z"/><path d="M5 19.5A3.5 3.5 0 0 1 8.5 16H12v3.5a3.5 3.5 0 1 1-7 0z"/><path d="M5 12.5A3.5 3.5 0 0 1 8.5 9H12v7H8.5A3.5 3.5 0 0 1 5 12.5z"/></svg>
+                                    </div>
+                                    <div>
+                                        <div style="font-weight:700; font-size:0.86rem; color:var(--color-ink);">Design System v2.4</div>
+                                        <div style="font-size:0.72rem; color:var(--color-muted);">Tokens & Components</div>
+                                    </div>
+                                    <span style="margin-left:auto; font-size:0.68rem; font-weight:600; background:rgba(99,102,241,0.15); color:#6366f1; padding:2px 8px; border-radius:999px;">Figma</span>
+                                </div>
+                                <div style="font-size:0.8rem; color:var(--color-ink); display:flex; justify-content:space-between;">
+                                    <span>Elena Rostova</span>
+                                    <span style="color:#ef4444; font-weight:600;">3 Unresolved Comments</span>
+                                </div>
                             </div>
+
+                            <!-- Artifact 5: Calendar Milestone Chip -->
+                            <div class="comm-artifact artifact-calendar" data-depth="0.3" id="artifact-cal">
+                                <div style="display:flex; align-items:center; gap:12px;">
+                                    <div class="cal-date-badge">
+                                        <div class="month">OCT</div>
+                                        <div class="day">28</div>
+                                    </div>
+                                    <div>
+                                        <div style="font-weight:700; font-size:0.85rem; color:var(--color-ink);">Sprint Deliverable Demo</div>
+                                        <div style="font-size:0.74rem; color:var(--color-muted);">3:30 PM • Google Meet</div>
+                                    </div>
+                                </div>
+                            </div>
+
                         </div>
 
-                        <div class="hero-section">
-                            <div class="hero-eyebrow-wrapper">
-                                <span class="hero-eyebrow glass">
-                                    <span class="pulse-dot"></span> Next-Gen Connected Client Operating System
-                                </span>
+                        <!-- Core Hero Editorial Typography -->
+                        <div class="mkt-hero-content">
+                            <div class="mkt-micro-label">
+                                <span class="indicator-dot"></span>
+                                <span>[01 // THE ENTROPY CRISIS]</span>
                             </div>
 
-                            <h1 id="hero-title" class="hero-headline">
-                                Connected Client Experiences with <span class="neon-gradient-text">Apple-Grade Liquid Glass</span>
+                            <h1 id="hero-title" class="mkt-hero-headline">
+                                Every client has a story.<br>
+                                <span class="headline-colored">Right now, yours is scattered across six different tabs.</span>
                             </h1>
 
-                            <p class="hero-description">
-                                The tactile command center for agencies, software studios, and independent consultants. Orchestrate deliverables, milestones, and dynamic schemas with real-time specular physics and Web Audio feedback.
+                            <p class="mkt-hero-subhead">
+                                Critical feedback buried in WhatsApp voice notes. Scope creep hiding in Instagram DMs. Unsigned contracts adrift in email threads. Lynk pulls the fragments of your professional life into one coherent, tactile client workspace.
                             </p>
 
-                            <div class="hero-cta-cluster">
-                                <button type="button" class="btn btn-primary btn-hero" id="hero-primary-cta-btn">
+                            <div class="mkt-hero-cta-cluster">
+                                <button type="button" class="btn-hero-launch" id="hero-primary-cta-btn">
                                     <span id="hero-primary-cta-text">Start Free Workspace</span>
                                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" x2="19" y1="12" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
                                 </button>
-                                <button type="button" class="btn btn-secondary btn-hero" data-action="open-demo-dashboard">
+                                <button type="button" class="btn-hero-demo" data-action="open-demo-dashboard">
                                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"/></svg>
                                     Explore Live Demo
                                 </button>
-                                <button type="button" class="btn btn-ghost btn-hero" data-action="open-signin">
+                                <button type="button" class="btn-marketing-signin" data-action="open-signin" style="padding:14px 22px; font-size:0.95rem;">
                                     Sign In
                                 </button>
                             </div>
 
-                            <div class="hero-trust-badges">
-                                <span class="trust-pill">⚡ Zero Build Steps</span>
-                                <span class="trust-pill">🛡️ 100% Client-Side Privacy</span>
-                                <span class="trust-pill">🎨 4 Tailored Business Personas</span>
-                                <span class="trust-pill">🔊 Web Audio Synthesis</span>
-                            </div>
-
-                            <div class="scroll-down-hint">
-                                <span class="scroll-mouse-icon" aria-hidden="true"></span>
-                                <span class="scroll-hint-text">SCROLL TO EXPLORE ARCHITECTURE</span>
+                            <div class="mkt-hero-meta-badges">
+                                <span class="meta-badge-item">
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                                    Zero Build Steps
+                                </span>
+                                <span class="meta-badge-item">
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                                    100% Client-Side Privacy
+                                </span>
+                                <span class="meta-badge-item">
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                                    Web Audio Synthesis
+                                </span>
+                                <span class="meta-badge-item">
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                                    Instant Offline Sovereignty
+                                </span>
                             </div>
                         </div>
+
                     </div>
 
                     <!-- ======================================================== -->
-                    <!-- STAGE 02: KINETIC MARQUEE RIBBON & TELEMETRY COUNTERS   -->
+                    <!-- ACT II: THE GRAVITY (THE COST OF FRAGMENTATION)           -->
                     <!-- ======================================================== -->
-                    <div class="scroll-stage-block" id="stage-ticker" data-scroll-stage data-stage-label="02 / PULSE">
-                        <div class="kinetic-marquee-section" aria-hidden="true">
-                            <div class="marquee-track">
-                                <div class="marquee-item">DYNAMIC SCHEMAS <span class="marquee-symbol">•</span> <span class="marquee-accent">ZERO DATABASE LATENCY</span> <span class="marquee-symbol">•</span> 3D SPECULAR REFRACTIONS <span class="marquee-symbol">•</span> <span class="marquee-accent">REAL-TIME HUD</span> <span class="marquee-symbol">•</span> WEB AUDIO SYNTHESIS <span class="marquee-symbol">•</span> <span class="marquee-accent">100% LOCAL-FIRST</span> <span class="marquee-symbol">•</span> CLIENT SOVEREIGNTY <span class="marquee-symbol">•</span></div>
-                                <div class="marquee-item">DYNAMIC SCHEMAS <span class="marquee-symbol">•</span> <span class="marquee-accent">ZERO DATABASE LATENCY</span> <span class="marquee-symbol">•</span> 3D SPECULAR REFRACTIONS <span class="marquee-symbol">•</span> <span class="marquee-accent">REAL-TIME HUD</span> <span class="marquee-symbol">•</span> WEB AUDIO SYNTHESIS <span class="marquee-symbol">•</span> <span class="marquee-accent">100% LOCAL-FIRST</span> <span class="marquee-symbol">•</span> CLIENT SOVEREIGNTY <span class="marquee-symbol">•</span></div>
-                            </div>
-                        </div>
-
-                        <div class="telemetry-grid">
-                            <article class="telemetry-card glass">
-                                <div class="telemetry-val neon-cyan-text">99.98%</div>
-                                <div class="telemetry-label">SYSTEM UPTIME</div>
-                            </article>
-                            <article class="telemetry-card glass">
-                                <div class="telemetry-val neon-magenta-text">0ms</div>
-                                <div class="telemetry-label">LOCAL DB LATENCY</div>
-                            </article>
-                            <article class="telemetry-card glass">
-                                <div class="telemetry-val neon-emerald-text">4.9 / 5</div>
-                                <div class="telemetry-label">STUDIO DELIGHT SCORE</div>
-                            </article>
-                            <article class="telemetry-card glass">
-                                <div class="telemetry-val neon-amber-text">100%</div>
-                                <div class="telemetry-label">DATA PORTABILITY</div>
-                            </article>
-                        </div>
-                    </div>
-
-                    <!-- ======================================================== -->
-                    <!-- STAGE 03: 3D PERSPECTIVE CONSOLE & INTERACTIVE TABLET    -->
-                    <!-- ======================================================== -->
-                    <div class="scroll-stage-block" id="stage-console" data-scroll-stage data-stage-label="03 / 3D HUD">
-                        <div class="stage-section-header text-center">
-                            <span class="stage-eyebrow">STAGE 03 // TACTILE COMPUTING</span>
-                            <h2 class="stage-section-title">The Interactive 3D Liquid Glass HUD</h2>
-                            <p class="stage-section-desc">Experience real-time specular rim refraction, cursor-reactive caustics, and acoustic feedback tuned to professional studio standards.</p>
-                        </div>
-
-                        <div class="perspective-console-stage">
-                            <div class="showcase-header-bar">
-                                <span class="showcase-label">Select Business Industry:</span>
-                                <div class="home-persona-tabs" role="tablist" aria-label="Business persona interactive switcher">
-                                    <button type="button" class="home-persona-tab active" data-persona-key="designer" role="tab">Design Studio</button>
-                                    <button type="button" class="home-persona-tab" data-persona-key="developer" role="tab">Engineering Agency</button>
-                                    <button type="button" class="home-persona-tab" data-persona-key="freelancer" role="tab">Consultant</button>
-                                    <button type="button" class="home-persona-tab" data-persona-key="enterprise" role="tab">Enterprise</button>
+                    <div class="mkt-section mkt-gravity-stage" id="mkt-gravity">
+                        <div class="gravity-grid">
+                            <div class="gravity-narrative">
+                                <div class="mkt-micro-label">
+                                    <span class="indicator-dot"></span>
+                                    <span>[02 // COGNITIVE OVERHEAD]</span>
+                                </div>
+                                <h2 class="gravity-headline">
+                                    Context switching costs modern studios 3.8 hours every working day.
+                                </h2>
+                                <p>
+                                    When communications, milestone approvals, Figma deliverables, and retainer invoices live in disconnected applications, your team becomes an unpaid synchronizer. Important client decisions slip through cracks, deadlines drift, and context dissolves.
+                                </p>
+                                <div style="display:flex; gap:16px; align-items:center;">
+                                    <span style="font-family:ui-monospace, monospace; font-size:0.8rem; color:var(--color-muted);">COORDINATES:</span>
+                                    <span style="font-family:ui-monospace, monospace; font-size:0.8rem; color:var(--color-violet); font-weight:700;">LAT: 40.7128 // LNG: -74.0060</span>
                                 </div>
                             </div>
 
-                            <!-- Live Tilt-reactive Glass Tablet Preview Card -->
-                            <div class="hero-tablet-card glass">
-                                <div class="tablet-glass-rim"></div>
+                            <div class="gravity-stats-column">
+                                <div class="gravity-stat-card">
+                                    <div class="gravity-stat-number">6+</div>
+                                    <div class="gravity-stat-label">Disparate Channels</div>
+                                    <div class="gravity-stat-sub">Average apps used per client to communicate, share links, and send invoices.</div>
+                                </div>
+                                <div class="gravity-stat-card">
+                                    <div class="gravity-stat-number">42%</div>
+                                    <div class="gravity-stat-label">Lost Context</div>
+                                    <div class="gravity-stat-sub">Of revisions and client change requests missed or delayed in private chats.</div>
+                                </div>
+                                <div class="gravity-stat-card">
+                                    <div class="gravity-stat-number">0ms</div>
+                                    <div class="gravity-stat-label">Local Latency</div>
+                                    <div class="gravity-stat-sub">Lynk operates entirely in-memory with instant local state persistence.</div>
+                                </div>
+                                <div class="gravity-stat-card">
+                                    <div class="gravity-stat-number">100%</div>
+                                    <div class="gravity-stat-label">Data Sovereignty</div>
+                                    <div class="gravity-stat-sub">No third-party trackers, no cloud lock-in. Full JSON and CSV portability.</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ======================================================== -->
+                    <!-- ACT III: CONNECTED (THE CONVERGENCE SEQUENCE)             -->
+                    <!-- Visual Highlight: Chaos snaps into structured client HUD -->
+                    <!-- ======================================================== -->
+                    <div class="mkt-section mkt-convergence-stage" id="mkt-convergence">
+                        <div class="convergence-header">
+                            <div class="mkt-micro-label">
+                                <span class="indicator-dot"></span>
+                                <span>[03 // THE CONVERGENCE]</span>
+                            </div>
+                            <h2 class="convergence-headline">
+                                From noise to structure.<br>
+                                Watch scattered fragments snap into place.
+                            </h2>
+                            <p class="convergence-desc">
+                                As you scroll, WhatsApp voice notes, Instagram updates, signed PDFs, and Figma assets dock directly into their designated client records. No manual data entry. Total contextual clarity.
+                            </p>
+                        </div>
+
+                        <!-- Master Convergence Board -->
+                        <div class="convergence-board" id="convergence-board">
+                            <div class="convergence-board-header">
+                                <div class="client-record-tag">
+                                    <div class="client-record-avatar">L</div>
+                                    <div class="client-record-meta">
+                                        <h3>Luminary Studio</h3>
+                                        <span>Brand Identity & Digital Platform • Active Retainer</span>
+                                    </div>
+                                </div>
+
+                                <div class="sync-status-indicator">
+                                    <span class="sync-pulse"></span>
+                                    <span>CONVERGENCE SYNCHRONIZED</span>
+                                </div>
+                            </div>
+
+                            <!-- 6 Specialized Docking Slots -->
+                            <div class="docking-grid">
                                 
-                                <div class="tablet-top-row">
-                                    <div class="tablet-brand-group">
-                                        <span class="logo-mark" aria-hidden="true">
-                                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></svg>
-                                        </span>
-                                        <div>
-                                            <h3 class="tablet-persona-title" id="hero-preview-persona-title">Design & Creative Studios</h3>
-                                            <p class="tablet-persona-desc" id="hero-preview-persona-desc">Track Figma canvas versions, client approval rounds & visual asset kits.</p>
-                                        </div>
+                                <div class="dock-slot is-docked" id="slot-comm">
+                                    <div class="dock-slot-header">
+                                        <span class="dock-slot-title">[01 // COMMUNICATION]</span>
+                                        <span class="dock-slot-badge">WhatsApp Audio</span>
                                     </div>
-
-                                    <div class="tablet-metrics-cluster">
-                                        <span class="stat-pill-indicator stat-cyan" id="hero-preview-stat1">8 Design Rounds</span>
-                                        <span class="stat-pill-indicator stat-emerald" id="hero-preview-stat2">100% Figma Synced</span>
+                                    <div class="dock-slot-content">
+                                        <strong>Sarah Jenkins (Lead Design)</strong>
+                                        <p style="margin:4px 0 0; color:var(--color-muted); font-size:0.8rem;">
+                                            "Typography swap approved for board review." (Audio 0:42 archived & tagged)
+                                        </p>
+                                    </div>
+                                    <div class="dock-slot-footer">
+                                        <span>Status: Transcribed</span>
+                                        <span style="color:#10b981; font-weight:600;">✓ Synced</span>
                                     </div>
                                 </div>
 
-                                <!-- Spotlight Deliverable Row with Clickable Demo Checkbox -->
-                                <div class="tablet-deliverable-spotlight panel">
-                                    <div class="spotlight-header">
-                                        <div class="spotlight-client-meta">
-                                            <span class="client-badge" id="hero-preview-client">Luminary Studio</span>
-                                            <span class="deadline-badge" id="hero-preview-deadline">Deadline: Oct 28, 2026</span>
+                                <div class="dock-slot is-docked" id="slot-invoice">
+                                    <div class="dock-slot-header">
+                                        <span class="dock-slot-title">[02 // RETAINERS & INVOICES]</span>
+                                        <span class="dock-slot-badge">Invoice #8492</span>
+                                    </div>
+                                    <div class="dock-slot-content">
+                                        <div style="font-size:1.15rem; font-weight:700; color:var(--color-ink);">$8,500.00</div>
+                                        <p style="margin:4px 0 0; color:var(--color-muted); font-size:0.8rem;">
+                                            Milestone II Retainer • Net 15 terms
+                                        </p>
+                                    </div>
+                                    <div class="dock-slot-footer">
+                                        <span>Payment: Scheduled</span>
+                                        <span style="color:#10b981; font-weight:600;">✓ Verified</span>
+                                    </div>
+                                </div>
+
+                                <div class="dock-slot is-docked" id="slot-deliverables">
+                                    <div class="dock-slot-header">
+                                        <span class="dock-slot-title">[03 // DELIVERABLE HUB]</span>
+                                        <span class="dock-slot-badge">Figma Asset</span>
+                                    </div>
+                                    <div class="dock-slot-content">
+                                        <strong>Design System Tokens v2.4</strong>
+                                        <p style="margin:4px 0 0; color:var(--color-muted); font-size:0.8rem;">
+                                            Component variants & design tokens synced with dev repository.
+                                        </p>
+                                    </div>
+                                    <div class="dock-slot-footer">
+                                        <span>3 Comments Resolved</span>
+                                        <span style="color:#10b981; font-weight:600;">✓ Connected</span>
+                                    </div>
+                                </div>
+
+                                <div class="dock-slot is-docked" id="slot-social">
+                                    <div class="dock-slot-header">
+                                        <span class="dock-slot-title">[04 // SOCIAL & ASSETS]</span>
+                                        <span class="dock-slot-badge">Instagram DM</span>
+                                    </div>
+                                    <div class="dock-slot-content">
+                                        <strong>@marcus.studio</strong>
+                                        <p style="margin:4px 0 0; color:var(--color-muted); font-size:0.8rem;">
+                                            Shared 3D Spline assets moved into client asset folder automatically.
+                                        </p>
+                                    </div>
+                                    <div class="dock-slot-footer">
+                                        <span>Origin: Direct</span>
+                                        <span style="color:#10b981; font-weight:600;">✓ Archived</span>
+                                    </div>
+                                </div>
+
+                                <div class="dock-slot is-docked" id="slot-schedule">
+                                    <div class="dock-slot-header">
+                                        <span class="dock-slot-title">[05 // MILESTONES & DEMO]</span>
+                                        <span class="dock-slot-badge">Calendar</span>
+                                    </div>
+                                    <div class="dock-slot-content">
+                                        <strong>Sprint Deliverable Demo</strong>
+                                        <p style="margin:4px 0 0; color:var(--color-muted); font-size:0.8rem;">
+                                            Tomorrow @ 3:30 PM • Google Meet link attached to account timeline.
+                                        </p>
+                                    </div>
+                                    <div class="dock-slot-footer">
+                                        <span>Attendance: Confirmed</span>
+                                        <span style="color:#10b981; font-weight:600;">✓ Ready</span>
+                                    </div>
+                                </div>
+
+                                <div class="dock-slot is-docked" id="slot-schema">
+                                    <div class="dock-slot-header">
+                                        <span class="dock-slot-title">[06 // DYNAMIC SCHEMA]</span>
+                                        <span class="dock-slot-badge">Custom Fields</span>
+                                    </div>
+                                    <div class="dock-slot-content">
+                                        <strong>Active Extension Properties</strong>
+                                        <p style="margin:4px 0 0; color:var(--color-muted); font-size:0.8rem;">
+                                            Staging URL, Design Review Rounds (8), and Slack Webhook registered.
+                                        </p>
+                                    </div>
+                                    <div class="dock-slot-footer">
+                                        <span>Schema: Validated</span>
+                                        <span style="color:#10b981; font-weight:600;">✓ Persistent</span>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ======================================================== -->
+                    <!-- ACT IV: ORGANIZED (WORKSPACE HUD & PILLARS)               -->
+                    <!-- ======================================================== -->
+                    <div class="mkt-section mkt-workspace-stage" id="mkt-workspace">
+                        <div class="workspace-showcase-container">
+                            
+                            <div class="workspace-console-header">
+                                <div>
+                                    <div class="mkt-micro-label">
+                                        <span class="indicator-dot"></span>
+                                        <span>[04 // RECONCILED WORKSPACE]</span>
+                                    </div>
+                                    <h2 style="font-size:clamp(2rem, 3.8vw, 3rem); font-weight:800; letter-spacing:-0.035em; color:var(--color-ink); margin:0;">
+                                        One cohesive command center.<br>Zero tabs left behind.
+                                    </h2>
+                                </div>
+
+                                <!-- Persona Switcher Tabs -->
+                                <div class="persona-switcher-pills" role="tablist" aria-label="Business archetype switcher">
+                                    <button type="button" class="persona-switch-btn active" data-persona-key="designer">Design Studio</button>
+                                    <button type="button" class="persona-switch-btn" data-persona-key="developer">Engineering</button>
+                                    <button type="button" class="persona-switch-btn" data-persona-key="freelancer">Consultant</button>
+                                    <button type="button" class="persona-switch-btn" data-persona-key="enterprise">Enterprise</button>
+                                </div>
+                            </div>
+
+                            <!-- 3D Perspective Console Card -->
+                            <div class="console-card-3d" id="console-hud-card">
+                                <div class="hud-top-meta">
+                                    <div class="hud-client-info">
+                                        <h4 id="hero-preview-persona-title">Design & Creative Studios</h4>
+                                        <p id="hero-preview-persona-desc">Track Figma canvas versions, client approval rounds & visual asset kits.</p>
+                                    </div>
+                                    <div class="hud-stats-row">
+                                        <span class="hud-stat-pill" id="hero-preview-stat1">8 Design Rounds</span>
+                                        <span class="hud-stat-pill" id="hero-preview-stat2" style="color:#10b981;">100% Figma Synced</span>
+                                    </div>
+                                </div>
+
+                                <!-- Interactive Deliverable Spotlight with Clickable Checkbox -->
+                                <div class="hud-deliverable-box">
+                                    <div class="hud-deliverable-left">
+                                        <button type="button" class="hud-check-circle" id="hero-demo-check-btn" title="Click to test task celebration chime!" aria-label="Toggle demo task completion">
+                                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                                        </button>
+                                        <div>
+                                            <div class="hud-task-name" id="hero-preview-deliverable-title">Hero 3D Spline & Design System v2</div>
+                                            <div class="hud-task-sub">Click the circle to trigger acoustic celebration chime & confetti physics.</div>
                                         </div>
+                                    </div>
+
+                                    <div>
                                         <span class="badge badge-completed" id="hero-preview-status">Delivered</span>
                                     </div>
-
-                                    <div class="spotlight-interactive-task">
-                                        <button type="button" class="task-cycle-btn is-done" id="hero-demo-check-btn" title="Click to test milestone celebration!" aria-label="Toggle demo task completion">
-                                            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-                                        </button>
-                                        <div class="task-info">
-                                            <span class="task-spotlight-title" id="hero-preview-deliverable-title">Hero 3D Spline & Design System v2</span>
-                                            <span class="task-subhint">Click the glowing circle to experience the celebratory chime!</span>
-                                        </div>
-                                    </div>
                                 </div>
 
-                                <div class="tablet-bottom-row">
-                                    <div class="tablet-hint">
-                                        <span class="pulse-dot"></span> Live Interactive Liquid HUD
-                                    </div>
-                                    <button type="button" class="btn btn-sm btn-secondary" data-action="open-signup">
-                                        Setup Tracking for This Business &rarr;
+                                <div style="display:flex; justify-content:space-between; align-items:center; font-size:0.82rem; color:var(--color-muted); pt-2;">
+                                    <span id="hero-preview-client">Account: Luminary Studio</span>
+                                    <span id="hero-preview-deadline">Deadline: Oct 28, 2026</span>
+                                    <button type="button" class="btn btn-sm btn-primary" data-action="open-demo-dashboard">
+                                        Open in Full Dashboard &rarr;
                                     </button>
                                 </div>
                             </div>
+
+                            <!-- 3 Architectural Pillars (Editorial Layout, Intentional Whitespace) -->
+                            <div class="pillars-editorial-grid">
+                                <div class="pillar-item">
+                                    <div class="pillar-index">01 // EXTENSIBILITY</div>
+                                    <h3 class="pillar-title">Dynamic Custom Schemas</h3>
+                                    <p class="pillar-desc">
+                                        No two client contracts or agencies are identical. Build, reorder, and persist custom properties on the fly — from Figma canvas links and staging URLs to SLA renewal terms and retainers — without rigid database migrations.
+                                    </p>
+                                </div>
+
+                                <div class="pillar-item">
+                                    <div class="pillar-index">02 // TELEMETRY</div>
+                                    <h3 class="pillar-title">360° Off-Canvas Inspector</h3>
+                                    <p class="pillar-desc">
+                                        Instant off-canvas drawer inspection for any client account. Review active deliverables, cycle status indicators, inspect linked documents, and click-to-email or click-to-call in a single unified gesture.
+                                    </p>
+                                </div>
+
+                                <div class="pillar-item">
+                                    <div class="pillar-index">03 // SOVEREIGNTY</div>
+                                    <h3 class="pillar-title">Pure Local-First Sovereignty</h3>
+                                    <p class="pillar-desc">
+                                        Engineered with pure Vanilla HTML, CSS, and modern ES Modules. Zero external database latency, 100% offline persistence, instant CSV export, and encrypted JSON snapshot portability.
+                                    </p>
+                                </div>
+                            </div>
+
                         </div>
                     </div>
 
                     <!-- ======================================================== -->
-                    <!-- STAGE 04: EDITORIAL CAPABILITIES MATRIX (01 - 04)        -->
+                    <!-- ACT V: THE GATEWAY (STUDIO SETUP & LAUNCH)                -->
                     <!-- ======================================================== -->
-                    <div class="scroll-stage-block" id="stage-matrix" data-scroll-stage data-stage-label="04 / MATRIX">
-                        <div class="editorial-matrix-section">
-                            <div class="editorial-matrix-header">
-                                <div>
-                                    <span class="stage-eyebrow">STAGE 04 // SYSTEM CAPABILITIES</span>
-                                    <h2 class="stage-section-title">Engineered for High-Touch Workflows</h2>
+                    <div class="mkt-section mkt-gateway-stage" id="mkt-gateway">
+                        <div class="gateway-card">
+                            <div class="gateway-header">
+                                <div class="mkt-micro-label">
+                                    <span class="indicator-dot"></span>
+                                    <span>[05 // INITIALIZE]</span>
                                 </div>
-                                <p class="stage-section-desc max-w-sm">Every tool you need to orchestrate accounts, deliverables, dynamic schemas, and acoustic telemetry.</p>
+                                <h2 class="gateway-headline">Configure Your Command Center</h2>
+                                <p class="gateway-sub">
+                                    Tailor Lynk to your business archetype in thirty seconds. Launch into your dedicated workspace with sample data and tailored schemas ready.
+                                </p>
                             </div>
 
-                            <div class="editorial-matrix-grid">
-                                <article class="matrix-card glass">
+                            <!-- Step 1: Business Archetype -->
+                            <label class="gateway-step-label">1. Select Business Archetype</label>
+                            <div class="gateway-persona-selector" role="group" aria-label="Business Archetype">
+                                <button type="button" class="gw-persona-btn active" data-cfg-persona="designer">
+                                    <span class="gw-icon">🎨</span>
                                     <div>
-                                        <div class="matrix-card-numeral">01</div>
-                                        <div class="matrix-card-icon-slot">
-                                            <svg width="60" height="60" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                                <defs>
-                                                    <linearGradient id="mGrad1" x1="0" y1="0" x2="100" y2="100" gradientUnits="userSpaceOnUse">
-                                                        <stop offset="0%" stop-color="#00f0ff"/>
-                                                        <stop offset="100%" stop-color="#ff007f"/>
-                                                    </linearGradient>
-                                                </defs>
-                                                <path d="M15 32C15 28.6863 17.6863 26 21 26H38L47 34H79C82.3137 34 85 36.6863 85 40V72C85 75.3137 82.3137 78 79 78H21C17.6863 78 15 75.3137 15 72V32Z" fill="url(#mGrad1)" fill-opacity="0.25" stroke="url(#mGrad1)" stroke-width="2.5"/>
-                                                <path d="M12 44L28 82H88L76 44H12Z" fill="url(#mGrad1)" fill-opacity="0.65" stroke="#ffffff" stroke-width="2"/>
-                                            </svg>
-                                        </div>
-                                        <h3 class="matrix-card-title">Dynamic Custom Schemas</h3>
-                                        <p class="matrix-card-desc">
-                                            No two client relationships are identical. Build, reorder, and persist custom fields tailored to your business — from Figma links and design rounds to staging URLs, SLA renewals, and contract retainers.
-                                        </p>
+                                        <span class="gw-title">Design Studio</span>
+                                        <span class="gw-desc">Figma version tracking & client design rounds</span>
                                     </div>
-                                    <div class="matrix-card-footer">
-                                        <span class="matrix-tag">PERSISTENT EXTENSIONS</span>
-                                    </div>
-                                </article>
-
-                                <article class="matrix-card glass">
+                                </button>
+                                <button type="button" class="gw-persona-btn" data-cfg-persona="developer">
+                                    <span class="gw-icon">⚡</span>
                                     <div>
-                                        <div class="matrix-card-numeral">02</div>
-                                        <div class="matrix-card-icon-slot">
-                                            <svg width="60" height="60" viewBox="0 0 90 90" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                                <defs>
-                                                    <linearGradient id="mGrad2" x1="0" y1="0" x2="90" y2="90" gradientUnits="userSpaceOnUse">
-                                                        <stop offset="0%" stop-color="#ff007f"/>
-                                                        <stop offset="100%" stop-color="#7000ff"/>
-                                                    </linearGradient>
-                                                </defs>
-                                                <circle cx="45" cy="45" r="28" stroke="url(#mGrad2)" stroke-width="2.5" fill="url(#mGrad2)" fill-opacity="0.25"/>
-                                                <circle cx="45" cy="45" r="10" stroke="#00f0ff" stroke-width="2"/>
-                                            </svg>
-                                        </div>
-                                        <h3 class="matrix-card-title">Acoustic Liquid Glass HUD</h3>
-                                        <p class="matrix-card-desc">
-                                            Engineered with true physical specular rim lighting, cursor-tracking liquid spotlight sheens, tactile 3D capsule physics, and real-time Web Audio API harmonic sound synthesizers.
-                                        </p>
+                                        <span class="gw-title">Engineering Agency</span>
+                                        <span class="gw-desc">PR milestones, staging environments & tech stacks</span>
                                     </div>
-                                    <div class="matrix-card-footer">
-                                        <span class="matrix-tag">WEB AUDIO SYNTHESIZER</span>
-                                    </div>
-                                </article>
-
-                                <article class="matrix-card glass">
+                                </button>
+                                <button type="button" class="gw-persona-btn" data-cfg-persona="freelancer">
+                                    <span class="gw-icon">💼</span>
                                     <div>
-                                        <div class="matrix-card-numeral">03</div>
-                                        <div class="matrix-card-icon-slot">
-                                            <svg width="60" height="60" viewBox="0 0 90 90" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                                <defs>
-                                                    <linearGradient id="mGrad3" x1="0" y1="0" x2="90" y2="90" gradientUnits="userSpaceOnUse">
-                                                        <stop offset="0%" stop-color="#00ffa3"/>
-                                                        <stop offset="100%" stop-color="#00f0ff"/>
-                                                    </linearGradient>
-                                                </defs>
-                                                <path d="M45 15L75 38L45 58L15 38L45 15Z" fill="url(#mGrad3)" fill-opacity="0.3" stroke="url(#mGrad3)" stroke-width="2.5"/>
-                                                <path d="M15 38L45 58V80L15 60V38Z" fill="url(#mGrad3)" fill-opacity="0.6" stroke="#ffffff" stroke-width="2"/>
-                                            </svg>
-                                        </div>
-                                        <h3 class="matrix-card-title">Client 360° Off-Canvas Inspector</h3>
-                                        <p class="matrix-card-desc">
-                                            Instant off-canvas slide-over inspector for any account. Review deliverables, cycle milestone statuses, access linked Figma/GitHub assets, and click-to-email or click-to-call in one tap.
-                                        </p>
+                                        <span class="gw-title">Independent Consultant</span>
+                                        <span class="gw-desc">Retainers, fixed contracts & deliverable tracking</span>
                                     </div>
-                                    <div class="matrix-card-footer">
-                                        <span class="matrix-tag">TACTILE OFF-CANVAS</span>
-                                    </div>
-                                </article>
-
-                                <article class="matrix-card glass">
+                                </button>
+                                <button type="button" class="gw-persona-btn" data-cfg-persona="enterprise">
+                                    <span class="gw-icon">🏢</span>
                                     <div>
-                                        <div class="matrix-card-numeral">04</div>
-                                        <div class="matrix-card-icon-slot">
-                                            <svg width="60" height="60" viewBox="0 0 90 90" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                                <defs>
-                                                    <linearGradient id="mGrad4" x1="0" y1="0" x2="90" y2="90" gradientUnits="userSpaceOnUse">
-                                                        <stop offset="0%" stop-color="#ff9900"/>
-                                                        <stop offset="100%" stop-color="#ff007f"/>
-                                                    </linearGradient>
-                                                </defs>
-                                                <path d="M68 56C73.52 56 78 51.52 78 46C78 40.78 74 36.5 68.86 36.06C67.6 26.96 59.88 20 50.5 20C42.84 20 36.26 24.6 33.4 31.24C31.7 30.44 29.8 30 27.8 30C20.74 30 15 35.74 15 42.8C15 43.8 15.12 44.78 15.34 45.72C12.22 47.78 10 51.18 10 55.2C10 61.16 14.84 66 20.8 66H66C72.62 66 78 60.62 78 54" fill="url(#mGrad4)" fill-opacity="0.35" stroke="url(#mGrad4)" stroke-width="2.5"/>
-                                                <path d="M36 50L44 58L62 40" stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-                                            </svg>
-                                        </div>
-                                        <h3 class="matrix-card-title">Pure Sovereignty & Backups</h3>
-                                        <p class="matrix-card-desc">
-                                            Built with pure modern Vanilla HTML, CSS, and ES Modules. 100% offline-ready with zero database latency, one-click CSV client export, and complete encrypted JSON snapshot portability.
-                                        </p>
+                                        <span class="gw-title">Enterprise Operations</span>
+                                        <span class="gw-desc">Multi-department accounts, SLAs & contract renewals</span>
                                     </div>
-                                    <div class="matrix-card-footer">
-                                        <span class="matrix-tag">LOCAL FIRST SOVEREIGNTY</span>
-                                    </div>
-                                </article>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- ======================================================== -->
-                    <!-- STAGE 05: IN-SITU STUDIO SETUP CONFIGURATOR              -->
-                    <!-- ======================================================== -->
-                    <div class="scroll-stage-block" id="stage-onboarding" data-scroll-stage data-stage-label="05 / LAUNCH">
-                        <div class="stage-section-header text-center">
-                            <span class="stage-eyebrow">STAGE 05 // WORKSPACE STUDIO SETUP</span>
-                            <h2 class="stage-section-title">Configure Your Business Tracking in 30 Seconds</h2>
-                            <p class="stage-section-desc">Select your industry, choose what you want to track, and instantly launch your tailored command center.</p>
-                        </div>
-
-                        <div class="landing-configurator-card glass">
-                            <div class="config-step-group">
-                                <label class="config-group-label">1. Choose Business Category</label>
-                                <div class="config-persona-grid" role="group" aria-label="Business Category Selection">
-                                    <button type="button" class="config-persona-btn active" data-cfg-persona="designer">
-                                        <span class="cfg-icon">🎨</span>
-                                        <span class="cfg-text">
-                                            <strong>Design Studio</strong>
-                                            <small>Figma versions & client review rounds</small>
-                                        </span>
-                                    </button>
-                                    <button type="button" class="config-persona-btn" data-cfg-persona="developer">
-                                        <span class="cfg-icon">⚡</span>
-                                        <span class="cfg-text">
-                                            <strong>Engineering Agency</strong>
-                                            <small>PR milestones, staging & tech stacks</small>
-                                        </span>
-                                    </button>
-                                    <button type="button" class="config-persona-btn" data-cfg-persona="freelancer">
-                                        <span class="cfg-icon">💼</span>
-                                        <span class="cfg-text">
-                                            <strong>Consultant</strong>
-                                            <small>Retainers, hourly rates & deliverables</small>
-                                        </span>
-                                    </button>
-                                    <button type="button" class="config-persona-btn" data-cfg-persona="enterprise">
-                                        <span class="cfg-icon">🏢</span>
-                                        <span class="cfg-text">
-                                            <strong>Enterprise Ops</strong>
-                                            <small>SLA contracts, departments & audits</small>
-                                        </span>
-                                    </button>
-                                </div>
+                                </button>
                             </div>
 
-                            <div class="config-step-group">
-                                <label class="config-group-label">2. What would you like Lynk to track?</label>
-                                <div class="config-goals-cluster">
-                                    <button type="button" class="cfg-goal-pill active" data-cfg-goal="deliverables">Deliverables & Deadlines</button>
-                                    <button type="button" class="cfg-goal-pill active" data-cfg-goal="design-rounds">Design / Feedback Rounds</button>
-                                    <button type="button" class="cfg-goal-pill active" data-cfg-goal="figma-links">Figma Canvas Assets</button>
-                                    <button type="button" class="cfg-goal-pill" data-cfg-goal="github-prs">GitHub PRs & Staging Links</button>
-                                    <button type="button" class="cfg-goal-pill" data-cfg-goal="retainers">Retainers & Invoices</button>
-                                    <button type="button" class="cfg-goal-pill" data-cfg-goal="sla">SLA & Contract Renewals</button>
-                                </div>
+                            <!-- Step 2: Tracking Priorities -->
+                            <label class="gateway-step-label">2. What will you track in Lynk?</label>
+                            <div class="gateway-goals-cloud" role="group" aria-label="Tracking Goals">
+                                <button type="button" class="gw-goal-chip active" data-cfg-goal="deliverables">Deliverables & Deadlines</button>
+                                <button type="button" class="gw-goal-chip active" data-cfg-goal="design-rounds">Design / Feedback Rounds</button>
+                                <button type="button" class="gw-goal-chip active" data-cfg-goal="figma-links">Figma Canvas Assets</button>
+                                <button type="button" class="gw-goal-chip" data-cfg-goal="github-prs">GitHub PRs & Staging Links</button>
+                                <button type="button" class="gw-goal-chip" data-cfg-goal="retainers">Retainers & Invoices</button>
+                                <button type="button" class="gw-goal-chip" data-cfg-goal="sla">SLA & Contract Renewals</button>
                             </div>
 
-                            <div class="config-step-group">
-                                <label for="landing-setup-business-name" class="config-group-label">3. Your Studio or Workspace Name</label>
-                                <div class="config-input-wrap">
-                                    <input type="text" id="landing-setup-business-name" class="config-text-input" placeholder="e.g. Luminary Design Lab, Hyperion Labs, Twyne..." value="Studio Next">
-                                </div>
+                            <!-- Step 3: Workspace Name -->
+                            <div class="gateway-input-group">
+                                <label for="landing-setup-business-name" class="gateway-step-label">3. Studio or Workspace Name</label>
+                                <input type="text" id="landing-setup-business-name" class="gw-text-input" placeholder="e.g. Luminary Design Lab, Hyperion Studio..." value="Studio Next">
                             </div>
 
-                            <div class="config-action-cluster">
-                                <button type="button" class="btn btn-primary btn-lg" id="landing-setup-launch-btn">
+                            <!-- Action Buttons -->
+                            <div class="gateway-actions-row">
+                                <button type="button" class="btn-gateway-enter" id="landing-setup-launch-btn">
                                     <span>Launch Dedicated Workspace</span>
                                     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" x2="19" y1="12" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
                                 </button>
-                                <button type="button" class="btn btn-secondary btn-lg" data-action="open-demo-dashboard">
+                                <button type="button" class="btn btn-secondary btn-lg" data-action="open-demo-dashboard" style="border-radius:var(--radius-pill); padding:16px 28px;">
                                     Explore Demo Workspace
                                 </button>
                             </div>
                         </div>
                     </div>
+
+                    <!-- ======================================================== -->
+                    <!-- EDITORIAL MARKETING FOOTER                               -->
+                    <!-- ======================================================== -->
+                    <footer class="mkt-editorial-footer" role="contentinfo">
+                        <div class="mkt-footer-inner">
+                            <div>
+                                <div class="mkt-footer-brand-title">Lynk</div>
+                                <p class="mkt-footer-brand-desc">
+                                    Connected Client Operating System. Built with pure Vanilla HTML, CSS, and modern ES Modules. Engineered for agencies, software studios, and independent consultants who demand tactile clarity.
+                                </p>
+                            </div>
+
+                            <div class="mkt-footer-col">
+                                <h5>Narrative</h5>
+                                <ul>
+                                    <li><a href="#mkt-hero">[01] The Entropy Crisis</a></li>
+                                    <li><a href="#mkt-gravity">[02] Cognitive Overhead</a></li>
+                                    <li><a href="#mkt-convergence">[03] The Convergence</a></li>
+                                    <li><a href="#mkt-workspace">[04] Reconciled HUD</a></li>
+                                    <li><a href="#mkt-gateway">[05] Studio Initialize</a></li>
+                                </ul>
+                            </div>
+
+                            <div class="mkt-footer-col">
+                                <h5>Workspaces</h5>
+                                <ul>
+                                    <li><button type="button" data-action="open-demo-dashboard">Overview Dashboard</button></li>
+                                    <li><button type="button" data-footer-view="clients">Clients Directory</button></li>
+                                    <li><button type="button" data-footer-view="tasks">Deliverables & Tasks</button></li>
+                                    <li><button type="button" data-footer-view="documents">Document Ledger</button></li>
+                                    <li><button type="button" data-footer-view="settings">Workspace Settings</button></li>
+                                </ul>
+                            </div>
+
+                            <div class="mkt-footer-col">
+                                <h5>Architecture</h5>
+                                <ul>
+                                    <li><span style="color:var(--color-muted); font-size:0.86rem;">Zero Build Tooling</span></li>
+                                    <li><span style="color:var(--color-muted); font-size:0.86rem;">100% Local-First Storage</span></li>
+                                    <li><span style="color:var(--color-muted); font-size:0.86rem;">Web Audio Harmonic Synthesis</span></li>
+                                    <li><a href="https://github.com/videeeee/Lynk" target="_blank" rel="noopener noreferrer">Source on GitHub</a></li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="mkt-footer-bottom">
+                            <div>&copy; 2026 Lynk Systems Inc. All rights reserved.</div>
+                            <div style="font-family:ui-monospace, monospace; font-size:0.75rem;">SYSTEM STATUS: ALL CHANNELS SYNCHRONIZED</div>
+                        </div>
+                    </footer>
+
                 </section>
 
                 <!-- --------------------------------------- -->
